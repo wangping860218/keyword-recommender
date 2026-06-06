@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业研究热点关键词</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+            color: white;
+            padding: 24px 0;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; font-weight: 600; }
+        .header p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1b4332;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e8f5e9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .controls label { font-size: 13px; color: #666; }
+        .controls select, .controls input {
+            padding: 6px 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .btn {
+            padding: 8px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(45,106,79,0.4); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-danger {
+            padding: 2px 8px; border: none; border-radius: 4px;
+            font-size: 11px; cursor: pointer; background: #fff1f0;
+            color: #e74c3c; transition: all 0.2s;
+        }
+        .btn-danger:hover { background: #e74c3c; color: white; }
+        .btn-warning {
+            padding: 8px 28px; border: none; border-radius: 8px;
+            font-size: 14px; font-weight: 500; cursor: pointer;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white; transition: all 0.2s;
+        }
+        .btn-warning:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(230,126,34,0.4); }
+        .btn-warning:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-sm {
+            padding: 2px 8px; border: none; border-radius: 4px;
+            font-size: 11px; cursor: pointer;
+            background: #f0f2f5; color: #666; transition: all 0.2s;
+        }
+        .btn-sm:hover { background: #d9d9d9; }
+
+        .log-box {
+            background: #1a1a2e;
+            color: #00e676;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            padding: 14px;
+            border-radius: 8px;
+            height: 180px;
+            overflow-y: auto;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .status-bar {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 14px; background: #f6f8fa;
+            border-radius: 8px; margin-bottom: 10px; font-size: 13px;
+        }
+        .spinner {
+            width: 16px; height: 16px;
+            border: 2px solid #ddd; border-top-color: #2d6a4f;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 关键词卡片 */
+        .kw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+        .kw-card {
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 12px 14px;
+            border-left: 4px solid #2d6a4f;
+        }
+        .kw-card .kw-top { display: flex; justify-content: space-between; align-items: center; }
+        .kw-card .rank { font-size: 11px; color: #999; }
+        .kw-card .word { font-size: 16px; font-weight: 600; }
+        .kw-card .score { font-size: 12px; color: #e74c3c; }
+        .kw-card .tags { display: flex; gap: 4px; margin: 4px 0; }
+        .kw-card .tag { font-size: 10px; padding: 1px 6px; border-radius: 8px; }
+        .tag-sector { background: #e8f5e9; color: #2d6a4f; }
+        .tag-dim { background: #fff3e0; color: #e65100; }
+        .tag-source { background: #e3f2fd; color: #1565c0; font-size: 10px; padding: 1px 6px; border-radius: 8px; }
+        .kw-card .sources {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+            max-height: 40px;
+            overflow-y: auto;
+        }
+        .kw-card .sources div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+        .cat-card {
+            background: #f8f9ff; border-radius: 8px; padding: 14px;
+            border-left: 4px solid #2d6a4f;
+        }
+        .cat-card .cat-name { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+        .cat-card .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+        .cat-card .ctag { padding: 2px 8px; border-radius: 10px; font-size: 12px; color: white; }
+
+        .suggestion-item {
+            padding: 12px 14px; background: #f8f9ff; border-radius: 8px;
+            margin-bottom: 8px; border-left: 4px solid #e74c3c;
+        }
+        .suggestion-item .stitle { font-size: 14px; font-weight: 500; }
+        .suggestion-item .smeta { font-size: 12px; color: #888; margin-top: 2px; }
+        .suggestion-item .tag-rec {
+            display: inline-block; background: #e74c3c; color: white;
+            padding: 1px 6px; border-radius: 6px; font-size: 11px;
+        }
+
+        .file-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .file-link {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 6px 14px; background: #f0f2f5;
+            border-radius: 6px; color: #333; text-decoration: none;
+            font-size: 13px;
+        }
+        .file-link:hover { background: #e0e2e5; }
+
+        .empty-state { text-align: center; padding: 30px; color: #999; }
+        .empty-state .icon { font-size: 40px; margin-bottom: 10px; }
+        .hidden { display: none !important; }
+
+        /* 关键词卡片操作栏 */
+        .kw-actions { margin-top: 6px; padding-top: 6px; border-top: 1px solid #f0f0f0; }
+        .btn-ban {
+            padding: 1px 8px; border: 1px solid #ffd4d4; border-radius: 4px;
+            font-size: 10px; cursor: pointer; background: #fff5f5;
+            color: #e74c3c; transition: all 0.2s;
+        }
+        .btn-ban:hover { background: #e74c3c; color: white; border-color: #e74c3c; }
+
+        /* 黑名单卡片 */
+        .bl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .bl-tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 10px; background: #fff1f0; border: 1px solid #ffccc7;
+            border-radius: 14px; font-size: 12px; color: #e74c3c;
+        }
+        .bl-tag .bl-del {
+            cursor: pointer; font-weight: bold; font-size: 14px;
+            line-height: 1; margin-left: 2px; opacity: 0.6;
+        }
+        .bl-tag .bl-del:hover { opacity: 1; }
+        .bl-input { padding: 4px 8px; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 12px; width: 120px; }
+        .bl-hint { font-size: 11px; color: #999; margin-top: 6px; }
+
+        /* 正文提取进度条 */
+        .body-progress-wrap { margin-top: 10px; display: none; }
+        .body-progress-wrap.active { display: block; }
+        .body-progress-bar {
+            background: #e8e8e8; border-radius: 10px; height: 18px;
+            overflow: hidden; position: relative;
+        }
+        .body-progress-fill {
+            background: linear-gradient(90deg, #2d6a4f, #40916c);
+            height: 100%; border-radius: 10px; transition: width 0.5s ease;
+            width: 0%;
+        }
+        .body-progress-text {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 600; color: #333;
+        }
+        .body-progress-label { font-size: 12px; color: #666; margin-bottom: 4px; }
+
+        /* 关键词来源标记 */
+        .badge-body {
+            display: inline-block; font-size: 10px; padding: 1px 6px;
+            border-radius: 8px; background: #e8f5e9; color: #2d6a4f;
+            margin-left: 4px; font-weight: normal;
+        }
+        .badge-title {
+            display: inline-block; font-size: 10px; padding: 1px 6px;
+            border-radius: 8px; background: #e3f2fd; color: #1565c0;
+            margin-left: 4px; font-weight: normal;
+        }
+
+        /* 正文统计卡片 */
+        .body-stats, .collect-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+        /* 统计数据看板 */
+        .stats-summary { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+        .stats-summary .body-stat-item { background: #f6f8fa; border-radius: 8px; padding: 10px 16px; text-align: center; flex: 1; min-width: 120px; }
+        .stats-summary .body-stat-item .num { font-size: 20px; font-weight: 700; color: #2d6a4f; }
+        .stats-summary .body-stat-item .label { font-size: 11px; color: #888; }
+        .stats-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+        .stats-table th { background: #f6f8fa; padding: 8px 12px; text-align: left; font-weight: 600; color: #1b4332; border-bottom: 2px solid #e8f5e9; white-space: nowrap; }
+        .stats-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+        .stats-table tr:hover td { background: #fafcfa; }
+        .stats-value { font-weight: 700; color: #e74c3c; font-size: 14px; white-space: nowrap; }
+        .stats-context { color: #555; font-size: 12px; max-width: 320px; line-height: 1.5; }
+        .stats-source { font-size: 11px; color: #999; }
+        .stats-source a { color: #1565c0; text-decoration: none; }
+        .stats-source a:hover { text-decoration: underline; }
+        .stats-metric-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 8px; margin-right: 4px; white-space: nowrap; }
+        .stats-tag-pct { background: #fff3e0; color: #e65100; }
+        .stats-tag-qty { background: #e8f5e9; color: #2d6a4f; }
+        .stats-tag-money { background: #e3f2fd; color: #1565c0; }
+        .stats-tag-price { background: #fce4ec; color: #c62828; }
+        .stats-section-title { font-size: 14px; font-weight: 600; color: #1b4332; margin: 20px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #e8f5e9; display: flex; align-items: center; gap: 8px; }
+        .metric-name { font-size: 12px; color: #1565c0; font-weight: 500; }
+        #statsDashboard { max-height: 600px; overflow-y: auto; padding-right: 4px; }
+
+        /* 搜索结果卡片 */
+        .search-result-card {
+            border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px;
+            margin-bottom: 10px; transition: box-shadow 0.2s;
+        }
+        .search-result-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .search-result-title { font-size: 15px; font-weight: 600; color: #1a4b8c; }
+        .search-result-title a { color: #1a4b8c; text-decoration: none; }
+        .search-result-title a:hover { text-decoration: underline; }
+        .search-result-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #888; margin: 4px 0 6px; flex-wrap: wrap; }
+        .search-result-source { font-weight: 500; color: #2d6a4f; }
+        .search-result-snippet { font-size: 13px; color: #555; line-height: 1.6; margin: 6px 0; }
+        .search-result-actions { display: flex; gap: 8px; margin-top: 6px; }
+        .search-result-actions .btn-sm { font-size: 11px; padding: 2px 10px; }
+        .search-result-body { font-size: 13px; color: #333; line-height: 1.7; white-space: pre-wrap; max-height: 300px; overflow-y: auto; margin-top: 8px; padding: 10px 14px; background: #f6f8fa; border-radius: 6px; display: none; }
+        .search-result-body.active { display: block; }
+        .search-result-index { font-size: 11px; color: #bbb; font-weight: 400; margin-right: 4px; }
+        .search-tag { display: inline-block; font-size: 10px; padding: 1px 8px; border-radius: 8px; background: #e3f2fd; color: #1565c0; }
+        .search-tag-body { background: #e8f5e9; color: #2d6a4f; }
+        .search-status-bar {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 12px; background: #f6f8fa; border-radius: 8px;
+            margin-bottom: 10px; font-size: 13px;
+        }
+        .search-keyword-tag {
+            display: inline-block; padding: 2px 12px; background: #e8f5e9;
+            color: #2d6a4f; border-radius: 14px; font-size: 13px; font-weight: 500;
+        }
+
+        .body-stat-item {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 16px;
+            text-align: center; flex: 1; min-width: 100px;
+        }
+        .body-stat-item .num {
+            font-size: 22px; font-weight: 700; color: #2d6a4f;
+        }
+        .body-stat-item .label {
+            font-size: 11px; color: #888; margin-top: 2px;
+        }
+
+        /* 关键词产业链 — 垂直瀑布流 */
+        .chain-grid { display: flex; flex-direction: column; gap: 16px; }
+        .chain-card {
+            border: 1px solid #e0e8e0; border-radius: 10px;
+            padding: 16px 20px 20px; background: #fafcfa;
+        }
+        .chain-card .chain-header {
+            font-size: 14px; font-weight: 600; color: #1b4332;
+            margin-bottom: 14px; padding-bottom: 8px;
+            border-bottom: 2px solid #c8e6c9;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .chain-card .chain-header .chain-icon {
+            font-size: 18px;
+        }
+        .chain-card .chain-sub {
+            font-size: 11px; color: #888; font-weight: 400;
+            margin-left: 6px;
+        }
+        .chain-flow {
+            display: flex; flex-direction: column; gap: 0;
+            position: relative;
+        }
+        .chain-flow-line {
+            position: absolute; left: 24px; top: 0; bottom: 0;
+            width: 2px; background: #c8e6c9; z-index: 0;
+        }
+        .chain-node {
+            display: flex; gap: 12px; position: relative; z-index: 1;
+            padding: 4px 0;
+        }
+        .chain-node-dot {
+            flex-shrink: 0; width: 50px; display: flex;
+            flex-direction: column; align-items: center; gap: 2px;
+        }
+        .chain-node-dot .dot {
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #2d6a4f; border: 3px solid #a5d6a7;
+            flex-shrink: 0;
+        }
+        .chain-node-dot .dot.dot-empty { background: #e0e0e0; border-color: #e0e0e0; }
+        .chain-node-dot .dot-arrow {
+            font-size: 12px; color: #a5d6a7; line-height: 1; margin-top: 2px;
+        }
+        .chain-node-content {
+            flex: 1; min-width: 0;
+            background: #fff; border-radius: 8px;
+            padding: 10px 14px 8px;
+            border: 1px solid #e8e8e8;
+        }
+        .chain-node-content .pos-label {
+            font-size: 12px; font-weight: 600; color: #558b2f;
+            margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+        }
+        .chain-node-content .pos-label .pos-badge {
+            font-size: 10px; background: #e8f5e9; color: #2d6a4f;
+            padding: 0 6px; border-radius: 8px; font-weight: 400;
+        }
+        .chain-kw-row {
+            display: flex; align-items: center; gap: 8px;
+            padding: 3px 0; border-bottom: 1px solid #f5f5f5;
+        }
+        .chain-kw-row:last-child { border-bottom: none; }
+        .chain-heat-bar-wrap {
+            flex-shrink: 0; width: 60px; height: 12px;
+            background: #f0f0f0; border-radius: 6px; overflow: hidden;
+        }
+        .chain-heat-bar-fill {
+            height: 100%; border-radius: 6px;
+            background: linear-gradient(90deg, #a8d5ba, #2d6a4f);
+            transition: width 0.4s ease; width: 0%;
+        }
+        .chain-kw-name {
+            font-size: 13px; font-weight: 500; color: #333;
+            flex: 1; min-width: 0;
+        }
+        .chain-kw-score {
+            font-size: 11px; color: #888; flex-shrink: 0;
+            font-family: Consolas, monospace; min-width: 48px; text-align: right;
+        }
+        .chain-node-empty {
+            color: #bbb; font-size: 12px; text-align: center;
+            padding: 8px 0; font-style: italic;
+        }
+        .chain-node-empty .empty-dash {
+            color: #ddd; font-size: 18px;
+        }
+        .chain-rank-badge {
+            display: inline-block; font-size: 10px; font-weight: 700;
+            background: #2d6a4f; color: #fff; padding: 0 6px;
+            border-radius: 8px; margin-right: 6px; line-height: 18px;
+            flex-shrink: 0;
+        }
+        /* 关键词卡片中的产业链标签 */
+        .kw-chain-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+        .kw-chain-tag {
+            font-size: 10px; padding: 1px 6px; border-radius: 6px;
+            background: #f0faf0; color: #2d6a4f; border: 1px solid #c8e6c9;
+            white-space: nowrap;
+        }
+
+        /* 关键词产业链展开 — 关键词为中心的水平流布局 */
+        .expansion-flow {
+            display: flex; gap: 4px; overflow-x: auto;
+            padding: 6px 0 2px; align-items: flex-start;
+        }
+        .expansion-position {
+            flex: 1; min-width: 150px;
+            padding: 0 16px 0 12px;
+            border-right: 2px solid #e8f5e9;
+        }
+        .expansion-position:last-child { border-right: none; }
+        .expansion-pos-label {
+            font-size: 13px; font-weight: 600; color: #558b2f;
+            margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+        }
+        .expansion-pos-label .pos-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #a5d6a7; display: inline-block;
+        }
+        .expansion-tag-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+        .expansion-tag {
+            padding: 4px 12px; background: #f0faf0; color: #1b5e20;
+            border-radius: 14px; font-size: 12px; font-weight: 500;
+            border: 1px solid #c8e6c9; transition: all 0.15s;
+            white-space: nowrap; position: relative;
+        }
+        .expansion-tag:hover { background: #c8e6c9; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        .expansion-tag-ban {
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-left: 3px; cursor: pointer; font-size: 9px; color: #e74c3c;
+            width: 14px; height: 14px; border-radius: 50%; line-height: 1;
+            vertical-align: middle; opacity: 0.4; transition: all 0.15s;
+        }
+        .expansion-tag-ban:hover { opacity: 1; background: #e74c3c; color: white; }
+        .expansion-empty { color: #bbb; font-size: 12px; padding: 8px 0; font-style: italic; text-align: center; }
+
+        /* 来源标签 */
+        .source-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px 12px; border-radius: 14px; font-size: 12px;
+            background: #f0f5ff; color: #1a4b8c; border: 1px solid #d0e0ff;
+        }
+        .source-badge .src-count {
+            font-weight: 700; font-size: 13px; color: #2d6a4f;
+        }
+
+        /* 配置弹窗 */
+        .modal-overlay {
+            display: none; position: fixed; z-index: 9999;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.45);
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: #fff; border-radius: 14px; padding: 28px 32px;
+            width: 640px; max-width: 92vw; max-height: 85vh; overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; padding-bottom: 12px;
+            border-bottom: 2px solid #e8f5e9;
+        }
+        .modal-header h2 { font-size: 18px; color: #1b4332; }
+        .modal-close {
+            width: 32px; height: 32px; border: none; border-radius: 50%;
+            background: #f0f2f5; cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            color: #666; transition: all 0.15s;
+        }
+        .modal-close:hover { background: #e74c3c; color: white; }
+        .modal-footer {
+            margin-top: 20px; padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+            display: flex; justify-content: flex-end; gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header" style="position:relative;">
+        <h1>行业研究热点关键词</h1>
+        <p>采集行业热点 → 提取可数据统计的关键词 → 标注来源文章 → 导出CSV汇总表</p>
+        <div style="position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;">
+            <span id="headerTime" style="font-size:13px;font-weight:300;opacity:0.9;"></span>
+            <button class="btn-sm" onclick="showConfig()" style="font-size:13px;padding:6px 16px;background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);border-radius:6px;cursor:pointer;">⚙ 配置</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 今日已采集数量统计（已隐藏） -->
+
+
+        <!-- 配置弹窗 -->
+        <div class="modal-overlay" id="configModal" onclick="if(event.target===this)closeConfig()">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2>⚙ 配置</h2>
+                    <button class="modal-close" onclick="closeConfig()">✕</button>
+                </div>
+                <div class="controls">
+                    <label>数量:</label>
+                    <select id="topK">
+                        <option value="10">10</option>
+                        <option value="30">30</option>
+                        <option value="50">50</option>
+                        <option value="80">80</option>
+                        <option value="120" selected>120</option>
+                    </select>
+                    <label>采集页数:</label>
+                    <select id="maxPages">
+                        <option value="1">1页 (~300条)</option>
+                        <option value="3">3页 (~800条)</option>
+                        <option value="5" selected>5页 (~1000条)</option>
+                    </select>
+                    <label>采集范围:</label>
+                    <select id="collectTimeRange">
+                        <option value="day" selected>当日</option>
+                        <option value="week">近7日（含历史合并）</option>
+                    </select>
+                    <label>正文提取:</label>
+                    <select id="maxBodyArticles">
+                        <option value="0" selected>全部提取</option>
+                        <option value="50">50篇</option>
+                        <option value="80">80篇</option>
+                        <option value="120">120篇</option>
+                        <option value="200">200篇</option>
+                    </select>
+                    <label>输出目录:</label>
+                    <input type="text" id="outputDir" value="C:\Users\Admin\Desktop\财经关键词" style="width:200px;">
+                </div>
+                <div style="margin-top:14px;padding-top:12px;border-top:2px solid #e8f5e9;">
+                    <div style="font-weight:600;font-size:14px;color:#1b4332;margin-bottom:8px;">📡 内容采集</div>
+                    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#666;flex-wrap:wrap;">
+                        <span>扫描收集新的文章标题及正文内容</span>
+                        <button class="btn-sm" onclick="startContentCollection()" style="font-size:12px;padding:4px 14px;background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;">🚀 开始采集</button>
+                        <span id="contentCollectResult" style="font-size:12px;color:#888;"></span>
+                    </div>
+                </div>
+                <div style="margin-top:14px;padding-top:12px;border-top:2px solid #e8f5e9;">
+                    <div style="font-weight:600;font-size:14px;color:#1b4332;margin-bottom:8px;">📄 正文补采集</div>
+                    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#666;flex-wrap:wrap;">
+                        <span>对缺少正文的文章重新提取</span>
+                        <label style="font-size:12px;">补采数量:</label>
+                        <select id="supplementCount" style="padding:4px 8px;border:1px solid #d9d9d9;border-radius:4px;font-size:12px;">
+                            <option value="0">全部</option>
+                            <option value="50">50篇</option>
+                            <option value="100">100篇</option>
+                            <option value="200">200篇</option>
+                            <option value="500">500篇</option>
+                        </select>
+                        <button class="btn-sm" onclick="supplementBodies()" style="font-size:12px;padding:4px 14px;background:#e8f5e9;color:#2d6a6f;border:1px solid #a5d6a7;">🚀 开始补采</button>
+                        <span id="supplementResult" style="font-size:12px;color:#888;"></span>
+                    </div>
+                </div>
+                <div style="margin-top:14px;padding-top:14px;border-top:2px solid #e8f5e9;">
+                    <div style="font-weight:600;font-size:14px;color:#1b4332;margin-bottom:12px;">⏰ 自动采集设置</div>
+                    <div class="controls">
+                        <label>启用:</label>
+                        <select id="scheduleEnabled">
+                            <option value="1">开启</option>
+                            <option value="0">关闭</option>
+                        </select>
+                        <label>开始时间:</label>
+                        <select id="scheduleStart">
+                            <option value="6">6:00</option><option value="7">7:00</option>
+                            <option value="8">8:00</option><option value="9" selected>9:00</option>
+                            <option value="10">10:00</option><option value="11">11:00</option>
+                            <option value="12">12:00</option><option value="13">13:00</option>
+                            <option value="14">14:00</option><option value="15">15:00</option>
+                            <option value="16">16:00</option><option value="17">17:00</option>
+                            <option value="18">18:00</option><option value="19">19:00</option>
+                            <option value="20">20:00</option>
+                        </select>
+                        <label>结束时间:</label>
+                        <select id="scheduleEnd">
+                            <option value="10">10:00</option><option value="11">11:00</option>
+                            <option value="12">12:00</option><option value="13">13:00</option>
+                            <option value="14">14:00</option><option value="15">15:00</option>
+                            <option value="16">16:00</option><option value="17">17:00</option>
+                            <option value="18" selected>18:00</option><option value="19">19:00</option>
+                            <option value="20">20:00</option><option value="21">21:00</option>
+                            <option value="22">22:00</option><option value="23">23:00</option>
+                        </select>
+                        <label>间隔:</label>
+                        <select id="scheduleInterval">
+                            <option value="0.17">10分钟</option>
+                            <option value="0.5">30分钟</option>
+                            <option value="1">1小时</option>
+                            <option value="2">2小时</option>
+                            <option value="3">3小时</option>
+                            <option value="4">4小时</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="display:flex;gap:6px;margin-right:auto;">
+                        <button class="btn-sm" onclick="pauseCollection()" id="btnPause" style="font-size:12px;padding:8px 16px;background:#fff7e6;color:#d48806;border:1px solid #ffe58f;">⏸ 暂停采集</button>
+                        <button class="btn-sm" onclick="stopCollection()" style="font-size:12px;padding:8px 16px;background:#fff1f0;color:#e74c3c;border:1px solid #ffccc7;">⛔ 取消采集</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="confirmConfig()" style="padding:8px 36px;">✅ 确认</button>
+                    <button class="btn-sm" onclick="closeConfig()" style="font-size:13px;padding:8px 20px;">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作栏（已隐藏） -->
+        <div class="card hidden" id="actionBar" style="padding:12px 20px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:13px;color:#666;">操作：</span>
+                <button class="btn btn-primary" onclick="showConfig()" style="padding:6px 20px;font-size:13px;">⚙ 配置</button>
+            </div>
+        </div>
+
+        <!-- 黑名单管理（隐藏，后台功能正常使用） -->
+        <div class="card hidden" id="blacklistCard">
+            <div class="card-title">⛔ 黑名单管理</div>
+            <div>
+                <div class="bl-tags" id="blacklistTags">
+                    <span style="color:#999;font-size:13px;">暂无拉黑词</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <input class="bl-input" id="blacklistInput" placeholder="手动输入词" maxlength="20"
+                           onkeydown="if(event.key==='Enter')manualBan()">
+                    <button class="btn btn-danger" onclick="manualBan()" style="padding:4px 12px;">+ 拉黑</button>
+                    <button class="btn-sm" onclick="loadBlacklist()">🔄 刷新</button>
+                </div>
+                <div class="bl-hint" id="blacklistHint"></div>
+            </div>
+        </div>
+
+        <div class="card hidden" id="progressCard">
+            <div class="card-title">📊 运行进度</div>
+            <div class="status-bar hidden" id="statusBar">
+                <div class="spinner"></div>
+                <span id="statusText">任务执行中...</span>
+            </div>
+            <div class="log-box" id="logBox">点击"开始采集"启动，宏观词（美联储/全球/板块等）已被降权，优先提取可统计数据的行业关键词。</div>
+            <!-- 正文提取进度条 -->
+            <div class="body-progress-wrap" id="bodyProgressWrap">
+                <div class="body-progress-label" id="bodyProgressLabel">正在提取正文...</div>
+                <div class="body-progress-bar">
+                    <div class="body-progress-fill" id="bodyProgressFill"></div>
+                    <div class="body-progress-text" id="bodyProgressText">0%</div>
+                </div>
+            </div>
+            <!-- 采集/正文统计 -->
+            <div class="collect-stats" id="collectStats" style="margin-top:10px;display:none;"></div>
+        </div>
+
+        <!-- 统计规则设置弹窗 -->
+        <div class="modal-overlay" id="statsRulesModal" onclick="if(event.target===this)closeStatsRules()">
+            <div class="modal-box" style="width:800px;max-width:90vw;">
+                <div class="modal-header">
+                    <h2>⚙ 统计数据提取规则</h2>
+                    <button class="modal-close" onclick="closeStatsRules()">✕</button>
+                </div>
+                <p style="font-size:12px;color:#888;margin:0 0 8px 0;">每行写一个关键词，系统自动匹配生成提取规则。支持的关键词：<span style="color:#1b4332;">同比增长、百分比、占比、金额、营收、市场规模、产量、价格、排名、人均、面积</span>等。<br>以 <code>#</code> 开头的行为注释，在词后加 <code># 已禁用</code>可关闭该规则。</p>
+                <textarea id="statsRulesTextarea" style="width:100%;height:55vh;font-family:monospace;font-size:13px;padding:10px;border:1px solid #d9d9d9;border-radius:6px;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto;" spellcheck="false"></textarea>
+                <div class="modal-footer" style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid #e8e8e8;">
+                    <button class="btn-sm" onclick="resetStatsRules()" style="font-size:13px;padding:8px 20px;">↩ 恢复默认</button>
+                    <span style="flex:1;"></span>
+                    <button class="btn-sm" onclick="closeStatsRules()" style="font-size:13px;padding:8px 20px;">取消</button>
+                    <button class="btn btn-primary" onclick="saveStatsRules('full')" style="font-size:13px;padding:8px 20px;">📊 所有文章数据提取</button>
+                    <button class="btn btn-primary" onclick="saveStatsRules('incremental')" style="font-size:13px;padding:8px 20px;background:linear-gradient(135deg,#1565c0,#1e88e5);">🆕 新增文章数据提取</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据详情看板 -->
+        <div class="card" id="dataDashboard" style="display:none;">
+            <div class="card-title">📋 数据详情</div>
+            <div id="dashboardContent" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;gap:16px;flex-wrap:wrap;">
+                    <div class="body-stat-item">
+                        <div class="num" id="dashTotalArticles">0</div>
+                        <div class="label">📰 采集文章总量</div>
+                    </div>
+                    <div class="body-stat-item">
+                        <div class="num" id="dashBodyCount" style="color:#e67e22;">0</div>
+                        <div class="label">📄 已提取正文</div>
+                    </div>
+                    <div class="body-stat-item">
+                        <div class="num" id="dashBodyRate">0%</div>
+                        <div class="label">📊 正文覆盖率</div>
+                    </div>
+                </div>
+                <div id="dashSources" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;border-top:1px solid #f0f0f0;">
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键词排行（含来源） -->
+        <div class="card" id="resultCard" style="position:relative;">
+            <div class="card-title" style="justify-content:space-between;">
+                <span>🏆 行业关键词 TOP（附来源文章）</span>
+                <div style="display:flex;gap:6px;">
+                    <button class="btn btn-sm" id="filterToggleBtn" onclick="toggleFilter()" style="font-size:12px;padding:3px 12px;">📅 筛选</button>
+                    <button class="btn btn-sm" onclick="downloadKeywords()" style="font-size:12px;padding:3px 12px;">⬇ 下载当前关键词</button>
+                </div>
+            </div>
+            <div class="kw-grid" id="kwGrid" style="max-height:600px;overflow-y:auto;transition:max-height 0.1s;">
+                <div class="empty-state"><div class="icon">📊</div><div>等待采集...</div></div>
+            </div>
+            <div id="resizeHandle" style="height:6px;cursor:ns-resize;background:#f0f2f5;border-radius:0 0 10px 10px;margin-top:0;user-select:none;display:flex;align-items:center;justify-content:center;gap:3px;" title="拖动调整高度">
+                <span style="display:inline-block;width:20px;height:2px;background:#ccc;border-radius:2px;"></span>
+                <span style="display:inline-block;width:20px;height:2px;background:#ccc;border-radius:2px;"></span>
+            </div>
+            <!-- 筛选弹窗 -->
+            <div id="filterPopup" style="display:none;position:absolute;top:52px;right:0;z-index:100;background:#fff;border:1px solid #e8e8e8;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);padding:16px;width:260px;">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                        <label style="display:block;font-size:12px;color:#666;margin-bottom:4px;">时间范围</label>
+                        <select id="timeRange" style="width:100%;padding:6px 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;">
+                            <option value="day">当日</option>
+                            <option value="week">近7日</option>
+                            <option value="month">近30日</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#666;cursor:pointer;">
+                            <input type="checkbox" id="excludeLast7">
+                            排除近7天已出现词
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="btnFilter" onclick="applyFilter()" style="width:100%;padding:8px 0;">📅 应用筛选</button>
+                    <div id="filterLabel" style="font-size:12px;color:#888;display:none;text-align:center;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键词产业链（基于 TOP 关键词） -->
+        <div class="card" id="chainCard">
+            <div class="card-title" style="justify-content:space-between;">
+                <span>🔗 关键词产业链展开 <span style="font-size:12px;color:#888;font-weight:400;">围绕TOP关键词梳理上下游相关词</span></span>
+                <button class="btn btn-sm" onclick="downloadChainExpansion()" style="font-size:12px;padding:3px 12px;">⬇ 下载产业链</button>
+            </div>
+            <div class="chain-grid" id="chainGrid" style="max-height:400px;overflow-y:auto;transition:max-height 0.1s;">
+                <div class="empty-state"><div class="icon">🔗</div><div>采集完成后自动生成</div></div>
+            </div>
+            <div id="chainResizeHandle" style="height:6px;cursor:ns-resize;background:#f0f2f5;border-radius:0 0 10px 10px;user-select:none;display:flex;align-items:center;justify-content:center;gap:3px;" title="拖动调整高度">
+                <span style="display:inline-block;width:20px;height:2px;background:#ccc;border-radius:2px;"></span>
+                <span style="display:inline-block;width:20px;height:2px;background:#ccc;border-radius:2px;"></span>
+            </div>
+        </div>
+
+        <!-- 采集文章列表 -->
+        <div class="card" id="articlesListCard">
+            <div class="card-title" style="justify-content:space-between;">
+                <span>📄 采集文章列表 <span style="font-size:12px;color:#888;font-weight:400;">本次采集的文章列表</span></span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:#666;cursor:pointer;">
+                        <input type="checkbox" id="articlesAutoRefresh" onchange="toggleArticlesAutoRefresh(this.checked)" style="cursor:pointer;">
+                        <span id="autoRefreshLabel" style="color:#999;">自动刷新</span>
+                    </label>
+                    <button class="btn btn-sm" onclick="loadArticlesList()" style="font-size:12px;padding:3px 12px;">🔄 刷新</button>
+                </div>
+            </div>
+            <!-- 搜索过滤 -->
+            <div style="display:flex;gap:10px;margin-bottom:12px;">
+                <input type="text" id="articlesSearchKeyword" placeholder="搜索文章标题..."
+                       style="flex:1;padding:8px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:13px;"
+                       onkeydown="if(event.key==='Enter')loadArticlesList()">
+            </div>
+            <div id="articlesListContainer">
+                <div class="empty-state"><div class="icon">📄</div><div>点击刷新加载文章列表</div></div>
+            </div>
+            <!-- 分页 -->
+            <div id="articlesPagination" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;" class="hidden">
+                <button class="btn btn-sm" id="articlesPrevBtn" onclick="goArticlesPage(-1)">上一页</button>
+                <span id="articlesPageInfo" style="font-size:12px;color:#888;"></span>
+                <button class="btn btn-sm" id="articlesNextBtn" onclick="goArticlesPage(1)">下一页</button>
+            </div>
+        </div>
+
+        <!-- 统计数据看板 -->
+        <div class="card" id="statsCard">
+            <div class="card-title" style="justify-content:space-between;">
+                <span>📊 统计数据看板 <span style="font-size:12px;color:#888;font-weight:400;">从正文中抽取的数值数据</span></span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <button class="btn btn-sm" onclick="extractStats()" style="font-size:12px;padding:3px 12px;">🔄 提取</button>
+                    <button class="btn btn-sm" onclick="showStatsRules()" style="font-size:12px;padding:3px 12px;">⚙ 规则设置</button>
+                </div>
+            </div>
+            <div id="statsDashboard" style="max-height:520px; overflow-y:auto; overflow-x:auto;">
+                <div class="empty-state"><div class="icon">📊</div><div>点击"提取"从正文中抽取数值数据</div></div>
+            </div>
+        </div>
+
+        <!-- 关键词市场分析文章搜集 -->
+        <div class="card" id="marketSearchCard">
+            <div class="card-title" style="justify-content:space-between;">
+                <span>🔍 关键词市场分析文章搜集</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                    <button class="btn btn-sm" onclick="showSearchConfig()" style="font-size:12px;padding:3px 12px;">⚙ 搜索规则</button>
+                </div>
+            </div>
+            <!-- 搜索输入区 -->
+            <div style="display:flex;gap:10px;margin-bottom:12px;">
+                <input type="text" id="searchKeyword" placeholder="输入关键词，如：预制菜、新能源汽车、光伏..."
+                       style="flex:1;padding:10px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:14px;"
+                       onkeydown="if(event.key==='Enter')startSearch()">
+                <button class="btn btn-primary" id="searchBtn" onclick="startSearch()" style="padding:10px 28px;white-space:nowrap;">🔍 全网搜索</button>
+            </div>
+            <!-- 搜索进度 -->
+            <div class="body-progress-wrap" id="searchProgressWrap">
+                <div class="body-progress-label" id="searchProgressLabel">正在搜索...</div>
+                <div class="body-progress-bar">
+                    <div class="body-progress-fill" id="searchProgressFill"></div>
+                    <div class="body-progress-text" id="searchProgressText">0%</div>
+                </div>
+            </div>
+            <div class="search-status-bar" id="searchStatusBar" style="display:none;">
+                <div class="spinner" id="searchSpinner" style="display:none;"></div>
+                <span id="searchStatusText">搜索中...</span>
+                <button class="btn-sm" onclick="stopSearch()" style="margin-left:auto;color:#e74c3c;">⛔ 取消</button>
+            </div>
+            <!-- 搜索结果列表 -->
+            <div id="searchResults">
+                <div class="empty-state"><div class="icon">🔍</div><div>输入关键词，搜索全网市场分析文章</div></div>
+            </div>
+        </div>
+
+        <!-- 搜索规则配置弹窗 -->
+        <div class="modal-overlay" id="searchConfigModal" onclick="if(event.target===this)closeSearchConfig()">
+            <div class="modal-box" style="width:800px;max-width:92vw;">
+                <div class="modal-header">
+                    <h2>⚙ 搜索规则配置</h2>
+                    <button class="modal-close" onclick="closeSearchConfig()">✕</button>
+                </div>
+                <div class="controls" style="flex-direction:column;gap:12px;align-items:stretch;">
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <label style="min-width:80px;">搜索结果数:</label>
+                        <select id="searchMaxResults" style="flex:1;">
+                            <option value="10">10 条</option>
+                            <option value="20" selected>20 条</option>
+                            <option value="30">30 条</option>
+                            <option value="50">50 条</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <label style="min-width:80px;">时间范围:</label>
+                        <select id="searchTimeRange" style="flex:1;">
+                            <option value="">不限</option>
+                            <option value="day">近24小时</option>
+                            <option value="week">近1周</option>
+                            <option value="month" selected>近1月</option>
+                            <option value="year">近1年</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <label style="min-width:80px;">站点过滤:</label>
+                        <input type="text" id="searchSiteFilter" placeholder="如 36kr.com（留空不限制）" style="flex:1;padding:6px 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;">
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <label style="min-width:80px;">提取正文:</label>
+                        <select id="searchFetchBody" style="flex:1;">
+                            <option value="1" selected>是</option>
+                            <option value="0">否</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        <label style="font-size:13px;color:#555;">搜索要求（替换默认意图词，多个词用空格隔开）:</label>
+                        <textarea id="searchRequirement" placeholder="例：市场分析 行业报告 市场规模 出货量 竞争格局" style="width:100%;min-height:80px;max-height:200px;padding:8px 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;resize:vertical;overflow-y:auto;line-height:1.6;box-sizing:border-box;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="saveSearchConfig()">✅ 保存</button>
+                    <button class="btn-sm" onclick="closeSearchConfig()">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文件下载 -->
+        <div class="card" id="fileCard">
+            <div class="card-title">📥 结果文件（含CSV汇总表）</div>
+            <div class="file-links" id="fileLinks">
+                <span style="color:#999;">采集完成后可下载</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pollTimer = null;
+
+        // ── HTML 转义 ──
+        function esc(s) {
+            if (s == null) return "";
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                   .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+                   .replace(/'/g, "&#39;");
+        }
+
+        // ── 共用渲染函数 ──
+
+        function renderDataDashboard(data) {
+            const card = document.getElementById('dataDashboard');
+            const content = document.getElementById('dashboardContent');
+            const srcStats = data.source_stats || {};
+            const total = data.total_articles || 0;
+            const bodyCount = data.body_count || 0;
+            const bodyRate = total > 0 ? Math.round(bodyCount / total * 100) : 0;
+
+            if (!total) { card.style.display = 'none'; return; }
+
+            document.getElementById('dashTotalArticles').textContent = total;
+            document.getElementById('dashBodyCount').textContent = bodyCount;
+            document.getElementById('dashBodyRate').textContent = bodyRate + '%';
+
+            // 来源统计
+            const srcContainer = document.getElementById('dashSources');
+            const entries = Object.entries(srcStats).sort((a, b) => b[1] - a[1]);
+            if (entries.length) {
+                srcContainer.innerHTML = entries.map(([src, count]) =>
+                    `<span class="source-badge">${src} <span class="src-count">${count}</span></span>`
+                ).join('');
+            } else {
+                srcContainer.innerHTML = '';
+            }
+
+            card.style.display = 'block';
+        }
+
+        function renderKeywordGrid(keywords, containerId, chain_data) {
+            const el = document.getElementById(containerId);
+            if (!keywords || !keywords.length) {
+                el.innerHTML = '<div class="empty-state"><div class="icon">📊</div><div>暂无数据</div></div>';
+                return;
+            }
+            // 构建关键词→产业链映射
+            const chainMap = {}; // {word: [{chain, position}]}
+            if (chain_data) {
+                Object.keys(chain_data).forEach(chainName => {
+                    const positions = chain_data[chainName];
+                    Object.keys(positions).forEach(posName => {
+                        (positions[posName] || []).forEach(kw => {
+                            if (!chainMap[kw.word]) chainMap[kw.word] = [];
+                            chainMap[kw.word].push({chain: chainName, position: posName});
+                        });
+                    });
+                });
+            }
+            el.innerHTML = keywords.map((kw, i) => {
+                const chainTags = chainMap[kw.word]
+                    ? chainMap[kw.word].map(c =>
+                        `<span class="kw-chain-tag">${c.chain.replace('产业链','')}·${c.position}</span>`
+                      ).join('')
+                    : '';
+                return `
+                <div class="kw-card" id="kw-${i}">
+                    <div class="kw-top">
+                        <span class="rank">#${i+1}</span>
+                        <span class="score">热度 ${kw.score.toFixed(2)}</span>
+                    </div>
+                    <div class="word">${kw.word}
+                        ${kw.from_body
+                            ? '<span class="badge-body">📄 正文</span>'
+                            : '<span class="badge-title">📰 标题</span>'}
+                    </div>
+                    <div class="tags">
+                        <span class="tag tag-sector">${kw.sector||'综合'}</span>
+                        <span class="tag tag-dim">${kw.dimension||'综合'}</span>
+                        <span class="tag-source">${kw.source_count||0}篇文章</span>
+                    </div>
+                    <div class="sources">
+                        ${(kw.source_articles||[]).slice(0,3).map(s => `<div>📄 ${s}</div>`).join('')}
+                    </div>
+                    ${chainTags ? `<div class="kw-chain-tags">${chainTags}</div>` : ''}
+                    <div class="kw-actions">
+                        <button class="btn-ban" onclick="banWord(this, '${kw.word.replace(/'/g, "\\'")}')">✕ 拉黑</button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function renderTopicList(suggestions, containerId) {
+            const el = document.getElementById(containerId);
+            if (!suggestions || !suggestions.length) {
+                el.innerHTML = '<div class="empty-state"><div class="icon">✍</div><div>暂无数据</div></div>';
+                return;
+            }
+            el.innerHTML = suggestions.map(s => `
+                <div class="suggestion-item">
+                    <div class="stitle">${s.title}</div>
+                    <div class="smeta">核心词: ${s.keywords} <span class="tag-rec">推荐 ${(s.confidence*100).toFixed(0)}%</span></div>
+                </div>
+            `).join('');
+        }
+
+        function renderFileLinks(files, containerId) {
+            const el = document.getElementById(containerId);
+            let links = [];
+            // 始终显示黑名单下载
+            links.push('<a class="file-link" href="/api/blacklist/download" target="_blank">⛔ 黑名单</a>');
+            if (files && files.csv) {
+                const labels = {json:'📄 JSON', txt:'📝 关键词+来源', csv:'📊 CSV汇总表', sector:'🏭 行业分布', topics:'✍ 选题'};
+                Object.entries(files).forEach(([type, path]) => {
+                    links.push(`<a class="file-link" href="/api/download/${encodeURI(path)}" target="_blank">${labels[type]||'📎 '+type}</a>`);
+                });
+                el.innerHTML = links.join('');
+            } else {
+                el.innerHTML = links.join('') + '<span style="color:#999;margin-left:8px;">（采集完成后可下载更多结果文件）</span>';
+            }
+        }
+
+        // ── 关键词产业链展开（以TOP关键词为中心，展示上下游环节相关词） ──
+
+        function renderKeywordExpansion(expansionData, containerId) {
+            const el = document.getElementById(containerId);
+            if (!expansionData || !Object.keys(expansionData).length) {
+                el.innerHTML = '<div class="empty-state"><div class="icon">🔗</div><div>暂无产业链展开数据</div></div>';
+                return;
+            }
+            const entries = Object.entries(expansionData);
+            el.innerHTML = entries.map(([keyword, positions]) => {
+                const posEntries = Object.entries(positions);
+                return `<div class="chain-card">
+                    <div class="chain-header">
+                        <span class="chain-icon">🔑</span>
+                        ${keyword}
+                        <span class="chain-sub">${posEntries.length}个环节 · ${posEntries.reduce((s, [,t]) => s + t.length, 0)}个相关词</span>
+                    </div>
+                    <div class="expansion-flow">
+                        ${posEntries.map(([posName, terms]) => `
+                            <div class="expansion-position">
+                                <div class="expansion-pos-label">
+                                    <span class="pos-dot"></span>
+                                    ${posName}
+                                </div>
+                                <div class="expansion-tag-wrap">
+                                    ${terms.map(t => `<span class="expansion-tag">${t}<span class="expansion-tag-ban" onclick="event.stopPropagation();banWord(this,'${t.replace(/'/g, "\\'")}')">✕</span></span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ── 正文提取进度条 ──
+
+        function updateBodyProgress(data) {
+            const wrap = document.getElementById('bodyProgressWrap');
+            const fill = document.getElementById('bodyProgressFill');
+            const text = document.getElementById('bodyProgressText');
+            const label = document.getElementById('bodyProgressLabel');
+
+            if (data.body_progress && data.body_progress.total > 0) {
+                const pct = Math.round(data.body_progress.current / data.body_progress.total * 100);
+                fill.style.width = pct + '%';
+                text.textContent = `${data.body_progress.current}/${data.body_progress.total}`;
+                label.textContent = `正在提取正文 (${data.body_progress.current}/${data.body_progress.total})...`;
+                wrap.classList.add('active');
+            } else {
+                wrap.classList.remove('active');
+                fill.style.width = '0%';
+                text.textContent = '0%';
+            }
+        }
+
+        // ── 配置弹窗（无需密码） ──
+
+        function showConfig() {
+            document.getElementById('configModal').classList.add('active');
+            // 同步暂停按钮状态
+            const btn = document.getElementById('btnPause');
+            btn.textContent = '⏸ 暂停采集';
+            btn.style.background = '#fff7e6';
+            btn.style.color = '#d48806';
+            btn.style.borderColor = '#ffe58f';
+            fetch('/api/status').then(r=>r.json()).then(d=>{
+                if (d.paused) {
+                    btn.textContent = '▶ 继续采集';
+                    btn.style.background = '#e8f5e9';
+                    btn.style.color = '#2d6a4f';
+                    btn.style.borderColor = '#a5d6a7';
+                }
+            }).catch(()=>{});
+        }
+
+        function confirmConfig() {
+            // 保存定时调度配置到后端
+            fetch('/api/schedule/config', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    enabled: document.getElementById('scheduleEnabled').value === '1',
+                    start_hour: parseInt(document.getElementById('scheduleStart').value),
+                    end_hour: parseInt(document.getElementById('scheduleEnd').value),
+                    interval_hours: parseFloat(document.getElementById('scheduleInterval').value),
+                })
+            }).catch(e => console.error(e));
+            // 保存内容采集参数（数量、采集页数等）到后端
+            fetch('/api/content/config', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    top_k: parseInt(document.getElementById('topK').value),
+                    max_pages: parseInt(document.getElementById('maxPages').value),
+                    collect_time_range: document.getElementById('collectTimeRange').value,
+                    max_body_articles: parseInt(document.getElementById('maxBodyArticles').value),
+                    output_dir: document.getElementById('outputDir').value,
+                })
+            }).catch(e => console.error(e));
+            closeConfig();
+        }
+
+        async function startContentCollection() {
+            const resultEl = document.getElementById('contentCollectResult');
+            if (resultEl) resultEl.textContent = '⏳ 采集中...';
+            try {
+                const r = await fetch('/api/refresh', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        top_k: parseInt(document.getElementById('topK').value),
+                        max_pages: parseInt(document.getElementById('maxPages').value),
+                        collect_time_range: document.getElementById('collectTimeRange').value,
+                        max_body_articles: parseInt(document.getElementById('maxBodyArticles').value),
+                        output_dir: document.getElementById('outputDir').value,
+                    })
+                });
+                const d = await r.json();
+                if (d.status === 'ok') {
+                    if (resultEl) resultEl.textContent = '✅ 采集任务已启动';
+                    closeConfig();
+                    // 启动轮询（使用 _setPollInterval 以确保持续刷新）
+                    _setPollInterval(1000);
+                    document.getElementById('progressCard').classList.remove('hidden');
+                    document.getElementById('statusBar').classList.remove('hidden');
+                } else {
+                    if (resultEl) resultEl.textContent = '❌ ' + (d.message || '启动失败');
+                }
+            } catch(e) {
+                if (resultEl) resultEl.textContent = '❌ 请求失败: ' + e.message;
+            }
+        }
+
+        async function pauseCollection() {
+            const btn = document.getElementById('btnPause');
+            try {
+                const r = await fetch('/api/pause', {method:'POST'});
+                const d = await r.json();
+                if (d.status === 'ok') {
+                    if (d.paused) {
+                        btn.textContent = '▶ 继续采集';
+                        btn.style.background = '#e8f5e9';
+                        btn.style.color = '#2d6a4f';
+                        btn.style.borderColor = '#a5d6a7';
+                    } else {
+                        btn.textContent = '⏸ 暂停采集';
+                        btn.style.background = '#fff7e6';
+                        btn.style.color = '#d48806';
+                        btn.style.borderColor = '#ffe58f';
+                    }
+                }
+            } catch(e) {
+                alert('操作失败: ' + e.message);
+            }
+        }
+
+        async function stopCollection() {
+            if (!confirm('确定取消当前采集任务？')) return;
+            try {
+                const r = await fetch('/api/stop', {method:'POST'});
+                const d = await r.json();
+                if (d.status === 'ok') {
+                    closeConfig();
+                    document.getElementById('progressCard').classList.add('hidden');
+                    document.getElementById('statusBar').classList.add('hidden');
+                    document.getElementById('logBox').textContent += '\n⛔ 采集已取消';
+                }
+            } catch(e) {
+                alert('取消失败: ' + e.message);
+            }
+        }
+
+        async function supplementBodies() {
+            const btn = event.target;
+            const suppCountEl = document.getElementById('supplementCount');
+            const maxArticles = suppCountEl ? parseInt(suppCountEl.value) : 0;
+            const resultEl = document.getElementById('supplementResult');
+            btn.disabled = true;
+            if (resultEl) resultEl.textContent = '⏳ 补采中...';
+            try {
+                const r = await fetch('/api/supplement-bodies', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        output_dir: document.getElementById('outputDir') ? document.getElementById('outputDir').value : 'C:\\Users\\Admin\\Desktop\\财经关键词',
+                        max_body_articles: maxArticles
+                    })
+                });
+                const d = await r.json();
+                if (d.status === 'ok') {
+                    if (resultEl) resultEl.textContent = '✅ 补采任务已启动';
+                } else {
+                    if (resultEl) resultEl.textContent = '❌ ' + (d.message || '启动失败');
+                }
+            } catch(e) {
+                if (resultEl) resultEl.textContent = '❌ 请求失败: ' + e.message;
+            }
+            btn.disabled = false;
+        }
+
+        function closeConfig() {
+            document.getElementById('configModal').classList.remove('active');
+        }
+
+        async function loadScheduleConfig() {
+            try {
+                const resp = await fetch('/api/schedule/config');
+                const cfg = await resp.json();
+                document.getElementById('scheduleEnabled').value = cfg.enabled ? '1' : '0';
+                document.getElementById('scheduleStart').value = cfg.start_hour || 9;
+                document.getElementById('scheduleEnd').value = cfg.end_hour || 18;
+                document.getElementById('scheduleInterval').value = cfg.interval_hours || 1;
+            } catch(e) { /* 忽略 */ }
+        }
+
+        // ── 采集统计卡片 ──
+
+        function updateCollectStats(data) {
+            const el = document.getElementById('collectStats');
+            const newsCount = data.news_count || 0;
+            const total = data.total_articles || 0;
+
+            // 采集未完成或无数据时隐藏
+            if (!newsCount) { el.style.display = 'none'; return; }
+
+            el.style.display = 'flex';
+            el.innerHTML = `
+                <div class="body-stat-item">
+                    <div class="num">${newsCount}</div>
+                    <div class="label">📰 本次新增文章</div>
+                </div>
+                ${total > 0 ? `
+                <div class="body-stat-item">
+                    <div class="num">${data.body_count || 0}</div>
+                    <div class="label">📄 已提取正文</div>
+                </div>
+                <div class="body-stat-item">
+                    <div class="num">${total > 0 ? Math.round((data.body_count || 0) / total * 100) : 0}%</div>
+                    <div class="label">📊 正文覆盖率</div>
+                </div>
+                ` : ''}
+            `;
+        }
+
+        // ── 任务控制 ──
+
+        function _setPollInterval(ms) {
+            if (pollTimer && pollTimer._interval === ms) return;
+            if (pollTimer) clearInterval(pollTimer);
+            pollTimer = setInterval(pollStatus, ms);
+            pollTimer._interval = ms;
+        }
+
+        async function pollStatus() {
+            try {
+                const resp = await fetch('/api/status');
+                const data = await resp.json();
+
+                if (data.progress_list && data.progress_list.length) {
+                    document.getElementById('logBox').textContent = data.progress_list.join('\n');
+                    document.getElementById('logBox').scrollTop = document.getElementById('logBox').scrollHeight;
+                }
+
+                renderDataDashboard(data);
+                renderKeywordGrid(data.keywords, 'kwGrid', data.chain_data);
+                renderKeywordExpansion(data.keyword_expansion, 'chainGrid');
+                renderFileLinks(data.files, 'fileLinks');
+
+                // 正文提取进度条
+                updateBodyProgress(data);
+                // 采集统计
+                updateCollectStats(data);
+
+                // 有任务运行时显示进度卡片和状态栏，否则隐藏
+                const progressCard = document.getElementById('progressCard');
+                const statusBar = document.getElementById('statusBar');
+                if (data.running) {
+                    progressCard.classList.remove('hidden');
+                    statusBar.classList.remove('hidden');
+                    _setPollInterval(1000);  // 运行中：每秒刷新
+                } else {
+                    progressCard.classList.add('hidden');
+                    statusBar.classList.add('hidden');
+                    // 空闲时也定期刷新，确保定时采集完成后页面自动更新
+                    fetch("/api/stats/data").then(r=>r.json()).then(d=>renderStatsDashboard(d)).catch(()=>{});
+                    if (!data.files || !data.files.csv) {
+                        var fl = document.getElementById('fileLinks');
+                        if (data.error) {
+                            fl.innerHTML = '<span style="color:#e74c3c;">任务出错: ' + data.error + '</span>';
+                        } else {
+                            fl.innerHTML = '<span style="color:#999;">本次未生成结果文件</span>';
+                        }
+                    }
+                    _setPollInterval(30000);  // 空闲：每30秒刷新
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        // ── 筛选功能 ──
+
+        function toggleFilter() {
+            const popup = document.getElementById('filterPopup');
+            popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // 点击弹窗外区域关闭
+        document.addEventListener('click', function(e) {
+            const popup = document.getElementById('filterPopup');
+            if (popup.style.display === 'block' && !popup.contains(e.target) && !e.target.closest('#filterToggleBtn')) {
+                popup.style.display = 'none';
+            }
+        });
+
+        async function applyFilter() {
+            const timeRange = document.getElementById('timeRange').value;
+            const excludeLast7 = document.getElementById('excludeLast7').checked;
+            const excludeLast = excludeLast7 ? 7 : 0;
+            const topK = parseInt(document.getElementById('topK').value) || 30;
+
+            const btn = document.getElementById('btnFilter');
+            const oldText = btn.textContent;
+            btn.disabled = true; btn.textContent = '⏳ 筛选中...';
+
+            // 显示加载状态
+            document.getElementById('kwGrid').innerHTML = '<div class="empty-state"><div class="icon">⏳</div><div>筛选中...</div></div>';
+            document.getElementById('chainGrid').innerHTML = '<div class="empty-state"><div class="icon">⏳</div><div>筛选中...</div></div>';
+
+            try {
+                const resp = await fetch(`/api/filter?time_range=${timeRange}&exclude_last=${excludeLast}&top_k=${topK}`);
+                const data = await resp.json();
+
+                renderKeywordGrid(data.keywords, 'kwGrid', data.chain_data);
+                renderKeywordExpansion(data.keyword_expansion, 'chainGrid');
+
+                // 显示筛选标签
+                const labels = {day:'当日', week:'近7日', month:'近30日'};
+                const tag = document.getElementById('filterLabel');
+                tag.textContent = '📅 ' + labels[timeRange] + (excludeLast7 ? ' · 排除近7天已出现' : '');
+                tag.style.display = 'inline';
+            } catch(e) {
+                console.error(e);
+                document.getElementById('logBox').textContent += '\n筛选请求失败';
+            } finally {
+                btn.disabled = false; btn.textContent = oldText;
+            }
+        }
+
+        // ── 黑名单管理 ──
+
+        async function banWord(btn, word) {
+            if (!confirm(`确定将"${word}"加入黑名单？`)) return;
+            try {
+                const resp = await fetch('/api/blacklist/add', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({word: word}),
+                });
+                const data = await resp.json();
+                if (data.status === 'ok' || data.status === 'exists') {
+                    // 重新拉取数据，两个板块同步更新
+                    const sr = await fetch('/api/status');
+                    const sd = await sr.json();
+                    renderKeywordGrid(sd.keywords, 'kwGrid', sd.chain_data);
+                    renderKeywordExpansion(sd.keyword_expansion, 'chainGrid');
+                    loadBlacklist();
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadBlacklist() {
+            try {
+                const resp = await fetch('/api/blacklist/list');
+                const data = await resp.json();
+                const container = document.getElementById('blacklistTags');
+                const hint = document.getElementById('blacklistHint');
+                if (!data.words || !data.words.length) {
+                    container.innerHTML = '<span style="color:#999;font-size:13px;">暂无拉黑词</span>';
+                    hint.textContent = '';
+                    return;
+                }
+                container.innerHTML = data.words.map(w =>
+                    `<span class="bl-tag">${w}<span class="bl-del" onclick="unbanWord('${w.replace(/'/g, "\\'")}')">✕</span></span>`
+                ).join('');
+                hint.textContent = `共 ${data.total} 个词被拉黑，下次采集将不再推荐`;
+            } catch(e) { console.error(e); }
+        }
+
+        async function unbanWord(word) {
+            if (!confirm(`确定将"${word}"移出黑名单？`)) return;
+            try {
+                const resp = await fetch('/api/blacklist/remove', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({word: word}),
+                });
+                const data = await resp.json();
+                if (data.status === 'ok') {
+                    // 重新拉取数据，两个板块同步更新
+                    const sr = await fetch('/api/status');
+                    const sd = await sr.json();
+                    renderKeywordGrid(sd.keywords, 'kwGrid', sd.chain_data);
+                    renderKeywordExpansion(sd.keyword_expansion, 'chainGrid');
+                    loadBlacklist();
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        async function manualBan() {
+            const input = document.getElementById('blacklistInput');
+            const word = input.value.trim();
+            if (!word) return;
+            if (!confirm(`确定将"${word}"加入黑名单？`)) return;
+            try {
+                const resp = await fetch('/api/blacklist/add', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({word: word}),
+                });
+                const data = await resp.json();
+                if (data.status === 'ok' || data.status === 'exists') {
+                    input.value = '';
+                    // 重新拉取数据，两个板块同步更新
+                    const sr = await fetch('/api/status');
+                    const sd = await sr.json();
+                    renderKeywordGrid(sd.keywords, 'kwGrid', sd.chain_data);
+                    renderKeywordExpansion(sd.keyword_expansion, 'chainGrid');
+                    loadBlacklist();
+                }
+            } catch(e) { console.error(e); }
+        }
+
+
+        // ── 采集文章列表 ──
+        let _articlesPage = 1;
+        let _articlesPageSize = 10;
+        let _articlesTotal = 0;
+        let _articlesAutoRefresh = null; // 自动刷新定时器
+
+        async function loadArticlesList() {
+            const container = document.getElementById('articlesListContainer');
+            const keyword = document.getElementById('articlesSearchKeyword').value.trim();
+            container.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><div>加载中...</div></div>';
+            try {
+                const url = `/api/articles/list?page=${_articlesPage}&page_size=${_articlesPageSize}${keyword ? '&keyword=' + encodeURIComponent(keyword) : ''}`;
+                const r = await fetch(url);
+                const data = await r.json();
+                _articlesTotal = data.total || 0;
+                renderArticlesList(data.articles || []);
+                updateArticlesPagination();
+            } catch(e) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">❌</div><div>加载失败: ' + e.message + '</div></div>';
+            }
+        }
+
+        function renderArticlesList(articles) {
+            const container = document.getElementById('articlesListContainer');
+            if (!articles.length) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><div>暂无文章数据</div></div>';
+                return;
+            }
+            let html = '<div style="display:flex;flex-direction:column;gap:10px;">';
+            articles.forEach(a => {
+                // 情感标签样式
+                const sentimentStyle = {
+                    'bullish': 'background:#e8f5e9;color:#2d6a4f;',
+                    'bearish': 'background:#fff1f0;color:#e74c3c;',
+                    'neutral': 'background:#f0f2f5;color:#666;'
+                }[a.sentiment] || 'background:#f0f2f5;color:#666;';
+                const sentimentIcon = {
+                    'bullish': '📈',
+                    'bearish': '📉',
+                    'neutral': '➡️'
+                }[a.sentiment] || '➡️';
+
+                html += `<div class="search-result-card" style="margin-bottom:10px;border-left:4px solid ${a.sentiment==='bullish'?'#2d6a4f':a.sentiment==='bearish'?'#e74c3c':'#999'};">
+                    <div class="search-result-title" style="font-size:14px;">
+                        ${a.url ? `<a href="${a.url}" target="_blank" style="color:#1a4b8c;">${a.title}</a>` : a.title}
+                    </div>
+                    <div class="search-result-meta" style="flex-wrap:wrap;">
+                        ${a.source ? `<span class="search-result-source">${a.source}</span>` : ''}
+                        ${a.publish_time ? `<span style="font-weight:500;">📅 ${a.publish_time}</span>` : ''}
+                        <span class="search-tag" style="${sentimentStyle}">${sentimentIcon} ${a.sentiment_label || '中性'}</span>
+                        ${(a.keywords || []).map(k => `<span class="search-tag" style="background:#e3f2fd;color:#1565c0;cursor:pointer;" title="点击拉入黑名单" onclick="event.stopPropagation();banKeywordFromList('${k}')">${k}</span>`).join('')}
+                    </div>
+                    ${a.snippet ? `<div class="search-result-snippet" style="font-size:12px;color:#555;line-height:1.7;margin-top:6px;padding:10px 14px;background:#fafcfa;border-radius:6px;border-left:3px solid #ddd;">${a.snippet}</div>` : ''}
+                </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function updateArticlesPagination() {
+            const pagEl = document.getElementById('articlesPagination');
+            const totalPages = Math.ceil(_articlesTotal / _articlesPageSize) || 1;
+            document.getElementById('articlesPageInfo').textContent = `第 ${_articlesPage} / ${totalPages} 页，共 ${_articlesTotal} 篇`;
+            document.getElementById('articlesPrevBtn').disabled = _articlesPage <= 1;
+            document.getElementById('articlesNextBtn').disabled = _articlesPage >= totalPages;
+            pagEl.classList.remove('hidden');
+        }
+
+        function goArticlesPage(delta) {
+            const totalPages = Math.ceil(_articlesTotal / _articlesPageSize) || 1;
+            _articlesPage = Math.max(1, Math.min(totalPages, _articlesPage + delta));
+            loadArticlesList();
+        }
+
+        // 从文章列表拉黑关键词
+        async function banKeywordFromList(keyword, event) {
+            event.stopPropagation();
+            try {
+                await fetch('/api/blacklist/add', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({word: keyword})
+                });
+                loadArticlesList(); // 刷新列表，自动过滤
+            } catch(e) {
+                console.error('拉黑失败:', e);
+            }
+        }
+
+        // ── 统计数据看板 ──
+
+        const METRIC_LABELS = {percentage:{label:'📈 百分比/增长率',cls:'stats-tag-pct'},quantity:{label:'🔢 数量统计',cls:'stats-tag-qty'},monetary:{label:'💰 金额统计',cls:'stats-tag-money'},market_metric:{label:'📊 市场指标',cls:'stats-tag-qty'}};
+
+        async function extractStats() {
+            const btn=event.target, ot=btn.textContent;
+            btn.disabled=true; btn.textContent='⏳ 提取中...';
+            const dash=document.getElementById('statsDashboard');
+            dash.innerHTML='<div class="empty-state"><div class="icon">⏳</div><div>正在提取统计数据...</div></div>';
+            try {
+                const r=await fetch('/api/stats/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+                renderStatsDashboard(await r.json());
+            } catch(e){dash.innerHTML='<div class="empty-state"><div class="icon">❌</div><div>提取失败</div></div>';}
+            finally{btn.disabled=false;btn.textContent=ot;}
+        }
+
+        function renderStatsDashboard(data) {
+            const el=document.getElementById('statsDashboard');
+            if(!data||!data.total){el.innerHTML='<div class="empty-state"><div class="icon">📊</div><div>未提取到统计数据</div></div>';return;}
+            let h='<div class="stats-summary">';
+            h+='<div class="body-stat-item"><div class="num">'+data.total+'</div><div class="label">📊 数据点总数</div></div>';
+            h+='<div class="body-stat-item"><div class="num">'+(data.article_count||0)+'</div><div class="label">📄 涉及文章数</div></div>';
+            h+='<div class="body-stat-item"><div class="num">'+(data.source_count||0)+'</div><div class="label">🏪 来源数</div></div></div>';
+            if(data.updated_at)h+='<div style="font-size:11px;color:#999;margin-bottom:12px;">更新时间: '+data.updated_at+'</div>';
+            const byType=data.by_type||{};
+            for(const[type,items]of Object.entries(byType)){
+                if(!items||!items.length)continue;
+                const info=METRIC_LABELS[type]||{label:'📋 '+type,cls:'stats-tag-pct'};
+                h+='<div class="stats-section-title">'+info.label+' <span style="font-weight:400;font-size:12px;color:#999;">('+items.length+'条)</span></div>';
+                h+='<table class="stats-table"><thead><tr><th>数值</th><th>数据指标</th><th>上下文</th><th>来源</th></tr></thead><tbody>';
+                for(const item of items.slice(0,50)){
+                    const tagCls=METRIC_LABELS[item.metric_type]?METRIC_LABELS[item.metric_type].cls:'stats-tag-pct';
+                    h+='<tr>';
+                    h+='<td><span class="stats-value">'+esc(item.raw_text)+'</span></td>';
+                    h+='<td><span class="stats-metric-tag '+tagCls+'">'+esc(item.rule_name||'')+'</span></td>';
+                    h+='<td class="stats-context">'+esc(item.context||'')+'</td>';
+                    h+='<td class="stats-source"><a href="'+esc(item.article_url)+'" target="_blank" title="'+esc(item.article_title)+'">'+esc((item.article_title||'').slice(0,30))+'</a><br><span style="font-size:11px;color:#999;">'+esc(item.article_source)+'</span></td></tr>';
+                }
+                h+='</tbody></table>';
+            }
+            el.innerHTML=h;
+        }
+
+        function showStatsRules(){document.getElementById('statsRulesModal').classList.add('active');loadStatsRules();}
+        function closeStatsRules(){document.getElementById('statsRulesModal').classList.remove('active');}
+
+        async function loadStatsRules(){
+            const ta=document.getElementById('statsRulesTextarea');
+            ta.value='加载中...';
+            try{const r=await fetch('/api/stats/rules?format=text');const text=(await r.json()).text||'';ta.value=text;}
+            catch(e){ta.value='# 加载失败，请重试';}
+        }
+
+        async function saveStatsRules(mode){
+            const ta=document.getElementById('statsRulesTextarea');
+            const text=ta.value.trim();
+            if(!text){alert('请输入规则');return;}
+            try{
+                const r=await fetch('/api/stats/rules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules_text:text})});
+                const d=await r.json();
+                if(d.status==='ok'){
+                    closeStatsRules();
+                    const ed=document.getElementById('statsDashboard');
+                    ed.innerHTML='<div class="empty-state"><div class="icon">⏳</div><div>'+(mode==='incremental'?'正在增量提取...':'正在全量提取...')+'</div></div>';
+                    try{
+                        const r2=await fetch('/api/stats/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:mode||'full'})});
+                        renderStatsDashboard(await r2.json());
+                    }catch(e){ed.innerHTML='<div class="empty-state"><div class="icon">❌</div><div>提取失败</div></div>';}
+                }
+                else{alert('保存失败: '+d.message);}
+            }catch(e){alert('保存失败');}
+        }
+
+        async function resetStatsRules(){
+            if(!confirm('确定恢复默认规则？'))return;
+            try{
+                const r=await fetch('/api/stats/rules/reset',{method:'POST'});
+                const d=await r.json();
+                const r2=await fetch('/api/stats/rules?format=text');
+                const t=await r2.json();
+                document.getElementById('statsRulesTextarea').value=t.text||'';
+            }catch(e){alert('重置失败');}
+        }
+
+        // ── 页面加载时：恢复已有数据 + 自动续跑 ──
+
+        async function resumeDisplay() {
+            loadScheduleConfig();
+            try {
+                const resp = await fetch('/api/status');
+                const data = await resp.json();
+                // 有结果数据就渲染，不显示空状态
+                if (data.keywords && data.keywords.length) {
+                    renderDataDashboard(data);
+                    renderKeywordGrid(data.keywords, 'kwGrid', data.chain_data);
+                    renderKeywordExpansion(data.keyword_expansion, 'chainGrid');
+                    renderFileLinks(data.files, 'fileLinks');
+                    updateCollectStats(data);
+                }
+                // 无论是否运行都启动轮询（运行中每秒刷新，空闲每30秒刷新）
+                if (data.running) {
+                    document.getElementById('progressCard').classList.remove('hidden');
+                    document.getElementById('statusBar').classList.remove('hidden');
+                    if (data.progress_list && data.progress_list.length) {
+                        document.getElementById('logBox').textContent = data.progress_list.join('\n');
+                    }
+                }
+                _setPollInterval(data.running ? 1000 : 30000);
+            } catch(e) { /* 服务未启动，忽略 */ }
+        }
+
+        // ── 关键词市场分析搜索 ──
+
+        let searchPollTimer = null;
+        let searchPollActive = false;
+
+        async function startSearch() {
+            const keyword = document.getElementById('searchKeyword').value.trim();
+            if (!keyword) { alert('请输入搜索关键词'); return; }
+
+            const btn = document.getElementById('searchBtn');
+            btn.disabled = true; btn.textContent = '⏳ 搜索中...';
+
+            // 获取当前配置
+            const mr = parseInt(document.getElementById('searchMaxResults')?.value || '20');
+            const tr = document.getElementById('searchTimeRange')?.value || '';
+            const sf = document.getElementById('searchSiteFilter')?.value || '';
+            const fb = (document.getElementById('searchFetchBody')?.value || '1') === '1';
+            const sr = document.getElementById('searchRequirement')?.value || '';
+
+            try {
+                const r = await fetch('/api/market-search/start', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        keyword: keyword,
+                        max_results: mr,
+                        time_range: tr || undefined,
+                        site_filter: sf || undefined,
+                        fetch_body: fb,
+                        search_requirement: sr || undefined,
+                    })
+                });
+                const d = await r.json();
+                if (d.status === 'ok') {
+                    // 清空并显示进度
+                    document.getElementById('searchResults').innerHTML = '<div class="empty-state"><div class="icon">⏳</div><div>搜索中...</div></div>';
+                    document.getElementById('searchStatusBar').style.display = 'flex';
+                    document.getElementById('searchSpinner').style.display = 'inline-block';
+                    document.getElementById('searchStatusText').textContent = '正在搜索...';
+                    startSearchPolling();
+                } else {
+                    alert('启动搜索失败: ' + (d.message || ''));
+                    btn.disabled = false; btn.textContent = '🔍 全网搜索';
+                }
+            } catch(e) {
+                alert('请求失败: ' + e.message);
+                btn.disabled = false; btn.textContent = '🔍 全网搜索';
+            }
+        }
+
+        function startSearchPolling() {
+            searchPollActive = true;
+            if (searchPollTimer) clearInterval(searchPollTimer);
+            searchPollTimer = setInterval(pollSearchStatus, 1500);
+            pollSearchStatus();
+        }
+
+        function stopSearchPolling() {
+            searchPollActive = false;
+            if (searchPollTimer) { clearInterval(searchPollTimer); searchPollTimer = null; }
+        }
+
+        async function pollSearchStatus() {
+            try {
+                const r = await fetch('/api/market-search/status');
+                const data = await r.json();
+
+                const btn = document.getElementById('searchBtn');
+                const statusBar = document.getElementById('searchStatusBar');
+                const statusText = document.getElementById('searchStatusText');
+                const spinner = document.getElementById('searchSpinner');
+                const progressWrap = document.getElementById('searchProgressWrap');
+                const progressFill = document.getElementById('searchProgressFill');
+                const progressText = document.getElementById('searchProgressText');
+                const progressLabel = document.getElementById('searchProgressLabel');
+
+                // 更新进度条
+                if (data.running && data.total > 0 && (data.stage === 'search' || data.stage === 'fetching_body')) {
+                    const pct = Math.round(data.progress / data.total * 100);
+                    progressFill.style.width = pct + '%';
+                    progressText.textContent = `${data.progress}/${data.total}`;
+                    if (data.stage === 'fetching_body') {
+                        progressLabel.textContent = `正在提取正文 (${data.progress}/${data.total})...`;
+                    } else {
+                        progressLabel.textContent = `正在搜索 (${data.progress}/${data.total})...`;
+                    }
+                    progressWrap.classList.add('active');
+                } else {
+                    progressWrap.classList.remove('active');
+                }
+
+                if (data.running) {
+                    statusBar.style.display = 'flex';
+                    spinner.style.display = 'inline-block';
+                    statusText.textContent = data.log || '搜索中...';
+                    btn.disabled = true; btn.textContent = '⏳ 搜索中...';
+                } else {
+                    statusBar.style.display = 'none';
+                    spinner.style.display = 'none';
+                    btn.disabled = false; btn.textContent = '🔍 全网搜索';
+
+                    // 有结果就渲染
+                    if (data.results && data.results.length) {
+                        renderSearchResults(data.results, data.keyword, data.body_count);
+                    } else if (data.error) {
+                        document.getElementById('searchResults').innerHTML =
+                            '<div class="empty-state"><div class="icon">❌</div><div>搜索失败: ' + esc(data.error) + '</div></div>';
+                    }
+
+                    stopSearchPolling();
+                }
+            } catch(e) {
+                console.error('搜索轮询失败', e);
+            }
+        }
+
+        function renderSearchResults(results, keyword, bodyCount) {
+            const el = document.getElementById('searchResults');
+            if (!results || !results.length) {
+                el.innerHTML = '<div class="empty-state"><div class="icon">🔍</div><div>未找到相关结果</div></div>';
+                return;
+            }
+
+            let h = '<div style="margin-bottom:10px;font-size:13px;color:#666;">';
+            h += '关键词: <span class="search-keyword-tag">' + esc(keyword || '') + '</span>';
+            h += ' · 共 ' + results.length + ' 条结果';
+            if (bodyCount > 0) h += ' · <span style="color:#2d6a4f;">📄 ' + bodyCount + ' 篇带正文</span>';
+            h += '</div>';
+
+            // 来源分布
+            const sources = {};
+            results.forEach(r => { const s = r.source || '未知'; sources[s] = (sources[s] || 0) + 1; });
+            const srcEntries = Object.entries(sources).sort((a, b) => b[1] - a[1]);
+            if (srcEntries.length > 1) {
+                h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">';
+                srcEntries.forEach(([src, count]) => {
+                    h += '<span class="source-badge">' + esc(src) + ' <span class="src-count">' + count + '</span></span>';
+                });
+                h += '</div>';
+            }
+
+            h += results.map((r, i) => {
+                const hasBody = r.body && r.body.length > 50;
+                return '<div class="search-result-card">'
+                    + '<div class="search-result-title"><span class="search-result-index">#' + (i+1) + '</span>'
+                    + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a></div>'
+                    + '<div class="search-result-meta">'
+                    + '<span class="search-result-source">' + esc(r.source || '') + '</span>'
+                    + (r.date ? '<span>' + esc(r.date) + '</span>' : '')
+                    + (hasBody ? '<span class="search-tag search-tag-body">📄 正文</span>' : '')
+                    + '</div>'
+                    + '<div class="search-result-snippet">' + esc(r.snippet || '') + '</div>'
+                    + '<div class="search-result-actions">'
+                    + '<a class="btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">🔗 原文链接</a>'
+                    + (hasBody ? '<button class="btn-sm" onclick="toggleSearchBody(' + i + ')">📖 查看全文</button>' : '')
+                    + '</div>'
+                    + '<div class="search-result-body" id="searchBody-' + i + '">' + esc(r.body) + '</div>'
+                    + '</div>';
+            }).join('');
+
+            el.innerHTML = h;
+        }
+
+        function toggleSearchBody(id) {
+            const el = document.getElementById('searchBody-' + id);
+            if (el) el.classList.toggle('active');
+        }
+
+        async function stopSearch() {
+            try {
+                await fetch('/api/market-search/stop', {method:'POST'});
+                stopSearchPolling();
+                const btn = document.getElementById('searchBtn');
+                btn.disabled = false; btn.textContent = '🔍 全网搜索';
+                document.getElementById('searchStatusBar').style.display = 'none';
+                document.getElementById('searchProgressWrap').classList.remove('active');
+                document.getElementById('searchStatusText').textContent = '搜索已取消';
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        // ── 搜索规则配置 ──
+
+        function showSearchConfig() {
+            document.getElementById('searchConfigModal').classList.add('active');
+            loadSearchConfig();
+        }
+
+        function closeSearchConfig() {
+            document.getElementById('searchConfigModal').classList.remove('active');
+        }
+
+        async function loadSearchConfig() {
+            try {
+                const r = await fetch('/api/market-search/config');
+                const cfg = await r.json();
+                document.getElementById('searchMaxResults').value = cfg.max_results || 20;
+                document.getElementById('searchTimeRange').value = cfg.time_range || 'month';
+                document.getElementById('searchSiteFilter').value = cfg.site_filter || '';
+                document.getElementById('searchFetchBody').value = cfg.fetch_body ? '1' : '0';
+                document.getElementById('searchRequirement').value = cfg.search_requirement || '';
+            } catch(e) { /* ignore */ }
+        }
+
+        async function saveSearchConfig() {
+            try {
+                await fetch('/api/market-search/config', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        max_results: parseInt(document.getElementById('searchMaxResults').value),
+                        time_range: document.getElementById('searchTimeRange').value || null,
+                        site_filter: document.getElementById('searchSiteFilter').value,
+                        fetch_body: document.getElementById('searchFetchBody').value === '1',
+                        search_requirement: document.getElementById('searchRequirement').value,
+                    })
+                });
+                closeSearchConfig();
+            } catch(e) {
+                alert('保存失败: ' + e.message);
+            }
+        }
+
+        // ── 页面加载时初始化搜索配置 ──
+
+        // 在 DOMContentLoaded 事件中增加搜索初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBlacklist();
+            resumeDisplay();
+            updateClock();
+            setInterval(updateClock, 1000);
+            loadSearchConfig();  // 加载搜索配置
+        });
+
+        // ── 时钟更新 ──
+        function updateClock() {
+            const el = document.getElementById('headerTime');
+            if (!el) return;
+            const now = new Date();
+            const weekdays = ['日','一','二','三','四','五','六'];
+            const s = now.getFullYear() + '年'
+                + String(now.getMonth()+1).padStart(2,'0') + '月'
+                + String(now.getDate()).padStart(2,'0') + '日 '
+                + '周' + weekdays[now.getDay()] + ' '
+                + String(now.getHours()).padStart(2,'0') + ':'
+                + String(now.getMinutes()).padStart(2,'0') + ':'
+                + String(now.getSeconds()).padStart(2,'0');
+            el.textContent = s;
+        }
+
+        function downloadKeywords() {
+            const cards = document.querySelectorAll('#kwGrid .kw-card');
+            if (!cards.length) {
+                alert('暂无关键词可下载');
+                return;
+            }
+
+            // BOM + 表头
+            let csv = '﻿排名,关键词,热度得分,行业赛道,研究维度,来源文章数,来源文章\n';
+
+            cards.forEach(card => {
+                const rank = card.querySelector('.rank')?.textContent?.replace('#', '') || '';
+                const word = card.querySelector('.word')?.textContent || '';
+                const score = card.querySelector('.score')?.textContent?.replace('热度 ', '') || '';
+                const sector = card.querySelector('.tag-sector')?.textContent || '';
+                const dim = card.querySelector('.tag-dim')?.textContent || '';
+                const sourceCount = card.querySelector('.tag-source')?.textContent?.replace('篇文章', '') || '0';
+                const sources = [...card.querySelectorAll('.sources div')]
+                    .map(d => d.textContent.trim())
+                    .join('; ');
+
+                const escape = v => '"' + v.replace(/"/g, '""') + '"';
+                csv += [rank, escape(word), score, escape(sector), escape(dim), sourceCount, escape(sources)].join(',') + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const now = new Date();
+            const ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+            a.download = '关键词_' + ts + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ── 下载产业链展开内容 ──
+
+        function downloadChainExpansion() {
+            const container = document.getElementById('chainGrid');
+            const cards = container.querySelectorAll('.chain-card');
+            if (!cards.length) {
+                alert('暂无产业链数据可下载');
+                return;
+            }
+
+            let lines = [];
+            cards.forEach(card => {
+                const header = card.querySelector('.chain-header');
+                const keyword = header ? header.textContent.replace(/🔑/, '').trim() : '未知';
+                lines.push('');
+                lines.push('=== ' + keyword + ' ===');
+                lines.push('');
+
+                const positions = card.querySelectorAll('.expansion-position');
+                positions.forEach(pos => {
+                    const label = pos.querySelector('.expansion-pos-label');
+                    const posName = label ? label.textContent.trim() : '';
+                    const tags = pos.querySelectorAll('.expansion-tag');
+                    const terms = Array.from(tags).map(t => t.textContent.trim());
+                    lines.push('  ' + posName + ': ' + terms.join('、'));
+                });
+            });
+
+            const text = lines.join('\n').trim();
+            const blob = new Blob(['﻿' + text], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const now = new Date();
+            const ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+            a.download = '产业链展开_' + ts + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ── 关键词区域高度拖动滑块 ──
+
+        (function() {
+            const handle = document.getElementById('resizeHandle');
+            const grid = document.getElementById('kwGrid');
+            let isDragging = false;
+
+            handle.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                document.body.style.cursor = 'ns-resize';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                const rect = grid.getBoundingClientRect();
+                const newHeight = e.clientY - rect.top + 6;
+                if (newHeight > 120 && newHeight < 2000) {
+                    grid.style.maxHeight = newHeight + 'px';
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    document.body.style.cursor = '';
+                    document.body.style.userSelect = '';
+                }
+            });
+        })();
+
+        // ── 产业链展开区域高度拖动滑块 ──
+
+        (function() {
+            const handle = document.getElementById('chainResizeHandle');
+            const grid = document.getElementById('chainGrid');
+            if (!handle || !grid) return;
+            let isDragging = false;
+
+            handle.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                document.body.style.cursor = 'ns-resize';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                const rect = grid.getBoundingClientRect();
+                const newHeight = e.clientY - rect.top + 6;
+                if (newHeight > 100 && newHeight < 2000) {
+                    grid.style.maxHeight = newHeight + 'px';
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (isDragging) {
+                    isDragging = false;
+                    document.body.style.cursor = '';
+                    document.body.style.userSelect = '';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能舆情决策仪表盘 - 信息监测系统</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus@2.4.4/dist/index.css">
+<script src="https://unpkg.com/vue@3.4.15/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus@2.4.4/dist/index.full.js"></script>
+<script src="https://unpkg.com/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#f97316;--primary-light:#fb923c;--primary-dark:#ea580c;
+--alert-blue:#3B82F6;--alert-yellow:#F59E0B;--alert-orange:#F97316;--alert-red:#EF4444;
+--signal-bullish:#10B981;--signal-bearish:#EF4444;
+--bg-primary:#ffffff;--bg-secondary:#fff7f0;--bg-tertiary:#fef6f0;
+--text-primary:#1a1a2e;--text-secondary:#333333;--text-muted:#71717a;
+--border-light:#f0e6dc;
+--shadow-sm:0 2px 8px rgba(0,0,0,0.05);--shadow-md:0 4px 12px rgba(0,0,0,0.08);--shadow-lg:0 8px 24px rgba(0,0,0,0.12);
+--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:9999px;
+--transition-fast:0.15s ease;--transition-normal:0.3s ease;
+}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:linear-gradient(135deg,#0f1419 0%,#1a1f2e 100%);min-height:100vh;color:var(--text-primary);line-height:1.6}
+#app{min-height:100vh}
+.app-header{background:rgba(26,31,46,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.1);padding:0 24px;position:sticky;top:0;z-index:1000}
+.header-content{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:18px}
+.logo-text{font-size:18px;font-weight:700;color:white}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px}
+.header-nav{display:flex;gap:8px}
+.nav-item{padding:8px 16px;border-radius:var(--radius-md);color:rgba(255,255,255,0.7);font-size:14px;cursor:pointer;transition:all var(--transition-fast)}
+.nav-item:hover{background:rgba(255,255,255,0.1);color:white}
+.nav-item.active{background:var(--primary);color:white;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:16px}
+.header-time{font-size:13px;color:rgba(255,255,255,0.6)}
+.main-content{max-width:1400px;margin:0 auto;padding:24px}
+.page-title{font-size:22px;font-weight:700;color:white;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.page-title span{color:rgba(255,255,255,0.5);font-size:14px;font-weight:400}
+.card{background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;box-shadow:var(--shadow-md)}
+.card-dark{background:rgba(26,31,46,0.95);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;box-shadow:var(--shadow-lg)}
+.card-title{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title::before{content:"";width:4px;height:18px;background:var(--primary);border-radius:2px}
+.card-dark .card-title{color:white}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:rgba(255,255,255,0.95);border-radius:var(--radius-md);padding:20px;box-shadow:var(--shadow-sm);transition:all var(--transition-normal)}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.kpi-trend{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--radius-full)}
+.kpi-trend.up{background:rgba(16,185,129,0.12);color:var(--signal-bullish)}
+.kpi-trend.down{background:rgba(239,68,68,0.12);color:var(--signal-bearish)}
+.kpi-value{font-size:28px;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.kpi-label{font-size:13px;color:var(--text-muted)}
+.esi-dashboard{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.esi-main{background:rgba(26,31,46,0.95);border-radius:var(--radius-lg);padding:32px;text-align:center}
+.esi-gauge{position:relative;width:280px;height:180px;margin:0 auto 24px}
+.esi-value{font-size:64px;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.esi-label{font-size:14px;color:rgba(255,255,255,0.6);margin-top:8px}
+.esi-change{display:flex;justify-content:center;gap:24px;margin-top:16px}
+.esi-change-item{text-align:center}
+.esi-change-value{font-size:16px;font-weight:600}
+.esi-change-value.positive{color:var(--signal-bullish)}
+.esi-change-value.negative{color:var(--signal-bearish)}
+.esi-change-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px}
+.esi-progress{margin-top:24px}
+.esi-progress-bar{height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.esi-progress-fill{height:100%;border-radius:4px;transition:width 0.5s ease}
+.esi-progress-labels{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(255,255,255,0.5)}
+.esi-subcards{background:rgba(26,31,46,0.95);border-radius:var(--radius-lg);padding:24px}
+.subcard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.subcard{background:rgba(255,255,255,0.05);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(255,255,255,0.1)}
+.subcard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.subcard-title{font-size:13px;color:rgba(255,255,255,0.7)}
+.subcard-value{font-size:24px;font-weight:700;color:white}
+.subcard-bar{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:8px;overflow:hidden}
+.subcard-bar-fill{height:100%;border-radius:2px;transition:width 0.5s ease}
+.alert-panel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.alert-stat{background:rgba(255,255,255,0.95);border-radius:var(--radius-md);padding:20px;text-align:center;cursor:pointer;transition:all var(--transition-normal);border:2px solid transparent}
+.alert-stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.alert-stat.blue{border-color:var(--alert-blue)}
+.alert-stat.yellow{border-color:var(--alert-yellow)}
+.alert-stat.orange{border-color:var(--alert-orange)}
+.alert-stat.red{border-color:var(--alert-red)}
+.alert-stat-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px}
+.alert-stat.blue .alert-stat-icon{background:rgba(59,130,246,0.12);color:var(--alert-blue)}
+.alert-stat.yellow .alert-stat-icon{background:rgba(245,158,11,0.12);color:var(--alert-yellow)}
+.alert-stat.orange .alert-stat-icon{background:rgba(249,115,22,0.12);color:var(--alert-orange)}
+.alert-stat.red .alert-stat-icon{background:rgba(239,68,68,0.12);color:var(--alert-red)}
+.alert-stat-value{font-size:32px;font-weight:800;color:var(--text-primary)}
+.alert-stat-label{font-size:13px;color:var(--text-muted);margin-top:4px}
+.alert-list{background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:24px}
+.alert-list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.alert-filters{display:flex;gap:12px}
+.alert-filter{padding:6px 14px;border-radius:var(--radius-full);font-size:13px;cursor:pointer;border:1px solid var(--border-light);transition:all var(--transition-fast)}
+.alert-filter:hover{border-color:var(--primary);color:var(--primary)}
+.alert-filter.active{background:var(--primary);color:white;border-color:var(--primary)}
+.alert-item{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg-tertiary);border-radius:var(--radius-md);margin-bottom:12px;cursor:pointer;transition:all var(--transition-fast);border-left:4px solid transparent}
+.alert-item:hover{transform:translateX(4px)}
+.alert-item.blue{border-left-color:var(--alert-blue)}
+.alert-item.yellow{border-left-color:var(--alert-yellow)}
+.alert-item.orange{border-left-color:var(--alert-orange)}
+.alert-item.red{border-left-color:var(--alert-red);animation:alertPulse 2s infinite}
+@keyframes alertPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.alert-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--radius-full);font-size:12px;font-weight:600}
+.alert-badge.blue{background:rgba(59,130,246,0.12);color:var(--alert-blue)}
+.alert-badge.yellow{background:rgba(245,158,11,0.12);color:var(--alert-yellow)}
+.alert-badge.orange{background:rgba(249,115,22,0.12);color:var(--alert-orange)}
+.alert-badge.red{background:rgba(239,68,68,0.12);color:var(--alert-red)}
+.alert-dot{width:8px;height:8px;border-radius:50%}
+.alert-dot.blue{background:var(--alert-blue)}
+.alert-dot.yellow{background:var(--alert-yellow)}
+.alert-dot.orange{background:var(--alert-orange)}
+.alert-dot.red{background:var(--alert-red);animation:dotPulse 1s infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.alert-content{flex:1}
+.alert-title{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+.alert-desc{font-size:12px;color:var(--text-muted)}
+.alert-meta{display:flex;gap:16px;font-size:12px;color:var(--text-muted)}
+.signal-display{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.signal-section{background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:24px;border-top:4px solid}
+.signal-section.bullish{border-color:var(--signal-bullish)}
+.signal-section.bearish{border-color:var(--signal-bearish)}
+.signal-section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border-light)}
+.signal-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.signal-section.bullish .signal-icon{background:rgba(16,185,129,0.12);color:var(--signal-bullish)}
+.signal-section.bearish .signal-icon{background:rgba(239,68,68,0.12);color:var(--signal-bearish)}
+.signal-section-title{font-size:16px;font-weight:600}
+.signal-badge{padding:2px 10px;border-radius:var(--radius-full);font-size:12px;background:rgba(0,0,0,0.06)}
+.signal-item{display:flex;gap:12px;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-md);margin-bottom:10px;transition:all var(--transition-fast)}
+.signal-item:hover{background:var(--bg-secondary);transform:translateX(4px)}
+.signal-indicator{width:4px;border-radius:2px;flex-shrink:0}
+.signal-indicator.bullish{background:linear-gradient(180deg,var(--signal-bullish),#34D399)}
+.signal-indicator.bearish{background:linear-gradient(180deg,var(--signal-bearish),#F87171)}
+.signal-content{flex:1}
+.signal-item-title{font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:4px}
+.signal-item-meta{display:flex;gap:12px;font-size:12px;color:var(--text-muted)}
+.signal-score-ring{width:44px;height:44px;flex-shrink:0;position:relative}
+.trace-panel{background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:24px}
+.trace-header{padding:16px;background:var(--bg-tertiary);border-radius:var(--radius-md);margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.trace-timeline{padding-left:32px;position:relative}
+.trace-timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),var(--signal-bullish))}
+.trace-item{display:flex;gap:20px;padding-bottom:24px;position:relative}
+.trace-marker{position:absolute;left:-26px;top:0;width:16px;height:16px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2px var(--primary)}
+.trace-marker.data{background:var(--alert-blue);box-shadow:0 0 0 2px var(--alert-blue)}
+.trace-marker.analysis{background:var(--signal-bullish);box-shadow:0 0 0 2px var(--signal-bullish)}
+.trace-marker.decision{background:#8B5CF6;box-shadow:0 0 0 2px #8B5CF6}
+.trace-content{background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;flex:1}
+.trace-content-title{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:8px}
+.trace-content-desc{font-size:13px;color:var(--text-secondary);margin-bottom:12px}
+.trace-evidence{background:white;border-radius:var(--radius-sm);padding:12px}
+.evidence-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border-light)}
+.evidence-item:last-child{border-bottom:none}
+.evidence-type{padding:2px 8px;border-radius:4px;font-size:11px;color:white}
+.evidence-type.news{background:var(--alert-blue)}
+.evidence-type.report{background:var(--signal-bullish)}
+.evidence-type.data{background:#8B5CF6}
+.evidence-link{color:var(--primary);text-decoration:none;font-size:13px}
+.evidence-link:hover{text-decoration:underline}
+.evidence-date{font-size:12px;color:var(--text-muted);margin-left:auto}
+.keyword-monitor{background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:24px}
+.keyword-input-section{margin-bottom:24px}
+.keyword-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keyword-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--bg-tertiary);border-radius:var(--radius-full);font-size:14px;border:1px solid transparent;transition:all var(--transition-fast)}
+.keyword-tag:hover{border-color:var(--primary)}
+.keyword-tag.high-priority{background:rgba(239,68,68,0.1);border-color:var(--alert-red)}
+.keyword-count{margin-left:8px;background:rgba(249,115,22,0.2);padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;color:var(--primary)}
+.keyword-add{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border:2px dashed var(--border-light);border-radius:var(--radius-full);font-size:14px;color:var(--text-muted);cursor:pointer;transition:all var(--transition-fast)}
+.keyword-add:hover{border-color:var(--primary);color:var(--primary)}
+.keyword-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.keyword-card{background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;border:1px solid transparent;transition:all var(--transition-normal);cursor:pointer}
+.keyword-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.keyword-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.keyword-name{font-size:15px;font-weight:600;color:var(--text-primary)}
+.keyword-trend{font-size:13px;font-weight:600}
+.keyword-trend.up{color:var(--signal-bearish)}
+.keyword-trend.down{color:var(--signal-bullish)}
+.keyword-stats{display:flex;gap:16px;margin-bottom:12px}
+.keyword-stat{text-align:center}
+.keyword-stat-value{font-size:18px;font-weight:700;color:var(--text-primary)}
+.keyword-stat-label{font-size:11px;color:var(--text-muted)}
+.keyword-bar{height:4px;background:var(--border-light);border-radius:2px;overflow:hidden}
+.keyword-bar-fill{height:100%;border-radius:2px;transition:width 0.5s ease}
+.comprehensive-judgment{grid-column:span 2;margin-top:24px}
+.judgment-card{background:linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary));border-radius:var(--radius-lg);padding:24px;text-align:center}
+.judgment-title{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:16px}
+.judgment-meter{max-width:600px;margin:0 auto;position:relative}
+.judgment-track{height:12px;background:linear-gradient(90deg,var(--signal-bearish) 0%,var(--alert-yellow) 25%,#e8e8e8 50%,var(--alert-yellow) 75%,var(--signal-bullish) 100%);border-radius:6px}
+.judgment-indicator{position:absolute;top:-6px;width:20px;height:20px;background:white;border:3px solid var(--primary);border-radius:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.judgment-labels{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--text-muted)}
+.btn{padding:10px 20px;border:none;border-radius:var(--radius-md);font-size:14px;font-weight:500;cursor:pointer;transition:all var(--transition-fast)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white}
+.btn-primary:hover{box-shadow:0 4px 12px rgba(249,115,22,0.4)}
+.btn-default{background:#f0f2f5;color:#333}
+.btn-default:hover{background:#e0e2e5}
+@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.esi-dashboard{grid-template-columns:1fr}.alert-panel{grid-template-columns:repeat(2,1fr)}.signal-display{grid-template-columns:1fr}.keyword-grid{grid-template-columns:repeat(2,1fr)}.comprehensive-judgment{grid-column:span 1}}
+@media(max-width:768px){.kpi-grid{grid-template-columns:1fr}.header-nav{display:none}.keyword-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app-header">
+<div class="header-content">
+<div class="logo">
+<div class="logo-icon">📊</div>
+<div><div class="logo-text">智能舆情决策仪表盘</div></div>
+</div>
+<div class="header-nav">
+<div class="nav-item" :class="{active:activeTab==='dashboard'}" @click="activeTab='dashboard'">📈 仪表盘</div>
+<div class="nav-item" :class="{active:activeTab==='alerts'}" @click="activeTab='alerts'">🔔 预警中心</div>
+<div class="nav-item" :class="{active:activeTab==='signals'}" @click="activeTab='signals'">📡 信号列表</div>
+<div class="nav-item" :class="{active:activeTab==='trace'}" @click="activeTab='trace'">🔍 决策溯源</div>
+<div class="nav-item" :class="{active:activeTab==='keywords'}" @click="activeTab='keywords'">🎯 关键词监测</div>
+</div>
+<div class="header-actions">
+<span class="header-time">{{ currentTime }}</span>
+</div>
+</div>
+</div>
+<div class="main-content">
+<div v-if="activeTab==='dashboard'">
+<h1 class="page-title">仪表盘 <span>实时舆情监测</span></h1>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-header"><div class="kpi-icon" style="background:rgba(249,115,22,0.12);color:#f97316">📊</div><div class="kpi-trend up">↑ 12.5%</div></div><div class="kpi-value">72</div><div class="kpi-label">ESI指数</div></div>
+<div class="kpi-card"><div class="kpi-header"><div class="kpi-icon" style="background:rgba(16,185,129,0.12);color:#10b981">📈</div><div class="kpi-trend up">↑ 3</div></div><div class="kpi-value">28</div><div class="kpi-label">利多信号</div></div>
+<div class="kpi-card"><div class="kpi-header"><div class="kpi-icon" style="background:rgba(239,68,68,0.12);color:#ef4444">📉</div><div class="kpi-trend down">↓ 2</div></div><div class="kpi-value">15</div><div class="kpi-label">利空信号</div></div>
+<div class="kpi-card"><div class="kpi-header"><div class="kpi-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6">🔔</div><div class="kpi-trend down">↓ 1</div></div><div class="kpi-value">8</div><div class="kpi-label">活跃预警</div></div>
+</div>
+<div class="esi-dashboard">
+<div class="esi-main"><h3 style="color:white;margin-bottom:24px">舆情情感指数 (ESI)</h3><div class="esi-gauge"><div id="esiGaugeChart" style="width:280px;height:160px"></div></div><div class="esi-value">72</div><div class="esi-label">中性偏正向</div><div class="esi-change"><div class="esi-change-item"><div class="esi-change-value positive">+2.3</div><div class="esi-change-label">vs 昨日</div></div><div class="esi-change-item"><div class="esi-change-value positive">+5.8</div><div class="esi-change-label">vs 上周</div></div></div><div class="esi-progress"><div class="esi-progress-bar"><div class="esi-progress-fill" :style="{width:'72%',background:'linear-gradient(90deg,#ef4444,#f59e0b,#10b981)'}"></div></div><div class="esi-progress-labels"><span>强烈利空</span><span>中性</span><span>强烈利多</span></div></div></div>
+<div class="esi-subcards"><h3 style="color:white;margin-bottom:16px">分项指标</h3><div class="subcard-grid"><div class="subcard"><div class="subcard-header"><span class="subcard-title">恐慌指数</span></div><div class="subcard-value" style="color:#3b82f6">32</div><div class="subcard-bar"><div class="subcard-bar-fill" style="width:32%;background:#3b82f6"></div></div></div><div class="subcard"><div class="subcard-header"><span class="subcard-title">贪婪指数</span></div><div class="subcard-value" style="color:#f59e0b">68</div><div class="subcard-bar"><div class="subcard-bar-fill" style="width:68%;background:#f59e0b"></div></div></div><div class="subcard"><div class="subcard-header"><span class="subcard-title">信心指数</span></div><div class="subcard-value" style="color:#10b981">75</div><div class="subcard-bar"><div class="subcard-bar-fill" style="width:75%;background:#10b981"></div></div></div><div class="subcard"><div class="subcard-header"><span class="subcard-title">乐观指数</span></div><div class="subcard-value" style="color:#8b5cf6">81</div><div class="subcard-bar"><div class="subcard-bar-fill" style="width:81%;background:#8b5cf6"></div></div></div></div></div></div>
+<div class="card" style="margin-top:24px"><div class="card-title">ESI趋势走势</div><div id="esiTrendChart" style="width:100%;height:280px"></div></div>
+</div>
+<div v-if="activeTab==='alerts'">
+<h1 class="page-title">预警中心 <span>实时风险监控</span></h1>
+<div class="alert-panel">
+<div class="alert-stat blue" @click="filterAlert='blue'"><div class="alert-stat-icon">ℹ️</div><div class="alert-stat-value">12</div><div class="alert-stat-label">蓝色关注</div></div>
+<div class="alert-stat yellow" @click="filterAlert='yellow'"><div class="alert-stat-icon">⚠️</div><div class="alert-stat-value">8</div><div class="alert-stat-label">黄色注意</div></div>
+<div class="alert-stat orange" @click="filterAlert='orange'"><div class="alert-stat-icon">🔶</div><div class="alert-stat-value">3</div><div class="alert-stat-label">橙色警示</div></div>
+<div class="alert-stat red" @click="filterAlert='red'"><div class="alert-stat-icon">🚨</div><div class="alert-stat-value">1</div><div class="alert-stat-label">红色紧急</div></div>
+</div>
+<div class="alert-list"><div class="alert-list-header"><div class="card-title" style="margin-bottom:0">预警详情</div><div class="alert-filters"><span class="alert-filter" :class="{active:filterAlert===''}" @click="filterAlert=''">全部</span><span class="alert-filter" :class="{active:filterAlert==='blue'}" @click="filterAlert='blue'">蓝色</span><span class="alert-filter" :class="{active:filterAlert==='yellow'}" @click="filterAlert='yellow'">黄色</span><span class="alert-filter" :class="{active:filterAlert==='orange'}" @click="filterAlert='orange'">橙色</span><span class="alert-filter" :class="{active:filterAlert==='red'}" @click="filterAlert='red'">红色</span></div></div>
+<div v-for="alert in filteredAlerts" :key="alert.id" class="alert-item" :class="alert.level"><span class="alert-badge" :class="alert.level"><span class="alert-dot"></span>{{alert.levelLabel}}</span><div class="alert-content"><div class="alert-title">{{alert.title}}</div><div class="alert-desc">{{alert.description}}</div><div class="alert-meta"><span>来源：{{alert.source}}</span><span>时间：{{alert.time}}</span></div></div></div>
+</div>
+</div>
+<div v-if="activeTab==='signals'">
+<h1 class="page-title">信号列表 <span>利多利空信号追踪</span></h1>
+<div class="signal-display">
+<div class="signal-section bullish"><div class="signal-section-header"><div class="signal-icon">📈</div><div><div class="signal-section-title">利多信号</div><div class="signal-badge">{{bullishSignals.length}}个</div></div></div>
+<div v-for="signal in bullishSignals" :key="signal.id" class="signal-item"><div class="signal-indicator bullish"></div><div class="signal-content"><div class="signal-item-title">{{signal.title}}</div><div class="signal-item-meta"><span :class="'alert-badge '+signal.level">{{signal.levelLabel}}</span><span>{{signal.source}}</span><span>{{signal.time}}</span></div></div><div class="signal-score-ring"><svg viewBox="0 0 36 36" style="transform:rotate(-90deg);width:44px;height:44px"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e8e8e8" stroke-width="3"/><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3" :stroke-dasharray="signal.score+',100'"/></svg><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;margin-top:-2px">{{signal.score}}</span></div></div>
+</div>
+<div class="signal-section bearish"><div class="signal-section-header"><div class="signal-icon">📉</div><div><div class="signal-section-title">利空信号</div><div class="signal-badge">{{bearishSignals.length}}个</div></div></div>
+<div v-for="signal in bearishSignals" :key="signal.id" class="signal-item"><div class="signal-indicator bearish"></div><div class="signal-content"><div class="signal-item-title">{{signal.title}}</div><div class="signal-item-meta"><span :class="'alert-badge '+signal.level">{{signal.levelLabel}}</span><span>{{signal.source}}</span><span>{{signal.time}}</span></div></div><div class="signal-score-ring"><svg viewBox="0 0 36 36" style="transform:rotate(-90deg);width:44px;height:44px"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e8e8e8" stroke-width="3"/><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#ef4444" stroke-width="3" :stroke-dasharray="signal.score+',100'"/></svg><span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;margin-top:-2px">{{signal.score}}</span></div></div>
+</div>
+<div class="comprehensive-judgment"><div class="judgment-card"><div class="judgment-title">综合判断</div><div class="judgment-meter"><div class="judgment-track"></div><div class="judgment-indicator" style="left:65%"></div><div class="judgment-labels"><span>强烈利空</span><span>中性</span><span>强烈利多</span></div></div></div></div>
+</div>
+<div v-if="activeTab==='trace'">
+<h1 class="page-title">决策溯源 <span>信号来源追踪</span></h1>
+<div class="trace-panel"><div class="trace-header"><span class="alert-badge orange"><span class="alert-dot"></span>橙色警示</span><div><div style="font-size:16px;font-weight:600">医疗器械行业集中度异常</div><div style="font-size:13px;color:#71717a;margin-top:4px">来源：财经网 | 时间：10:30 | 置信度：85%</div></div></div>
+<div class="trace-timeline">
+<div class="trace-item"><div class="trace-marker data"></div><div class="trace-content"><div class="trace-content-title">数据采集</div><div class="trace-content-desc">从多个财经媒体源抓取相关报道，共发现12篇相关文章</div><div class="trace-evidence"><div class="evidence-item"><span class="evidence-type news">新闻</span><a href="#" class="evidence-link">医疗器械板块集体下跌，监管政策影响显现</a><span class="evidence-date">2026-06-06 09:45</span></div><div class="evidence-item"><span class="evidence-type news">新闻</span><a href="#" class="evidence-link">国家医保局发布大型医用设备集采新规</a><span class="evidence-date">2026-06-06 10:15</span></div></div></div></div>
+<div class="trace-item"><div class="trace-marker analysis"></div><div class="trace-content"><div class="trace-content-title">情感分析</div><div class="trace-content-desc">通过FinBERT模型分析，判定为利空信号，ESI影响值-12</div><div class="trace-evidence"><div class="evidence-item"><span class="evidence-type data">AI</span><span>FinBERT情感分析结果：负面</span><span class="evidence-date">置信度 92%</span></div></div></div></div>
+<div class="trace-item"><div class="trace-marker decision"></div><div class="trace-content"><div class="trace-content-title">预警决策</div><div class="trace-content-desc">触发橙色预警规则：行业指数下跌>3% + 主流媒体负面报道>5篇</div><div class="trace-evidence"><div class="evidence-item"><span class="evidence-type report">规则</span><span>预警规则：橙色触发条件满足</span><span class="evidence-date">2026-06-06 10:30</span></div></div></div></div>
+</div>
+<div style="margin-top:20px;display:flex;gap:12px"><button class="btn btn-default">导出溯源报告</button><button class="btn btn-primary">生成决策建议</button></div>
+</div>
+</div>
+<div v-if="activeTab==='keywords'">
+<h1 class="page-title">关键词监测 <span>行业热点追踪</span></h1>
+<div class="keyword-monitor"><div class="keyword-input-section"><h3 style="font-size:15px;font-weight:600;margin-bottom:12px">监测关键词</h3><div class="keyword-tags"><span class="keyword-tag high-priority">新能源汽车<span class="keyword-count">328</span></span><span class="keyword-tag">半导体<span class="keyword-count">256</span></span><span class="keyword-tag">医疗器械<span class="keyword-count">189</span></span><span class="keyword-tag">人工智能<span class="keyword-count">412</span></span><span class="keyword-tag">锂电池<span class="keyword-count">167</span></span><span class="keyword-add">+ 添加关键词</span></div></div>
+<div id="keywordTrendChart" style="width:100%;height:300px;margin:24px 0"></div>
+<div class="keyword-grid">
+<div class="keyword-card"><div class="keyword-card-header"><span class="keyword-name">人工智能</span><span class="keyword-trend up">↑ 15.2%</span></div><div class="keyword-stats"><div class="keyword-stat"><div class="keyword-stat-value">412</div><div class="keyword-stat-label">提及量</div></div><div class="keyword-stat"><div class="keyword-stat-value">+18</div><div class="keyword-stat-label">ESI变化</div></div></div><div class="keyword-bar"><div class="keyword-bar-fill" style="width:85%;background:linear-gradient(90deg,#10b981,#34d399)"></div></div></div>
+<div class="keyword-card"><div class="keyword-card-header"><span class="keyword-name">新能源汽车</span><span class="keyword-trend up">↑ 8.6%</span></div><div class="keyword-stats"><div class="keyword-stat"><div class="keyword-stat-value">328</div><div class="keyword-stat-label">提及量</div></div><div class="keyword-stat"><div class="keyword-stat-value">+12</div><div class="keyword-stat-label">ESI变化</div></div></div><div class="keyword-bar"><div class="keyword-bar-fill" style="width:72%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div></div></div>
+<div class="keyword-card"><div class="keyword-card-header"><span class="keyword-name">半导体</span><span class="keyword-trend down">↓ 3.2%</span></div><div class="keyword-stats"><div class="keyword-stat"><div class="keyword-stat-value">256</div><div class="keyword-stat-label">提及量</div></div><div class="keyword-stat"><div class="keyword-stat-value">-8</div><div class="keyword-stat-label">ESI变化</div></div></div><div class="keyword-bar"><div class="keyword-bar-fill" style="width:58%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div></div>
+<div class="keyword-card"><div class="keyword-card-header"><span class="keyword-name">医疗器械</span><span class="keyword-trend down">↓ 12.5%</span></div><div class="keyword-stats"><div class="keyword-stat"><div class="keyword-stat-value">189</div><div class="keyword-stat-label">提及量</div></div><div class="keyword-stat"><div class="keyword-stat-value">-22</div><div class="keyword-stat-label">ESI变化</div></div></div><div class="keyword-bar"><div class="keyword-bar-fill" style="width:35%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div></div>
+</div></div>
+</div>
+</div>
+</div>
+<script>
+const { createApp, ref, computed, onMounted } = Vue;
+createApp({
+setup() {
+const activeTab = ref('dashboard');
+const filterAlert = ref('');
+const currentTime = ref('');
+const alerts = ref([
+{id:1,level:'red',levelLabel:'红色紧急',title:'新能源车行业利空信号聚合',description:'行业指数下跌5.2%，多家机构下调评级',source:'财经网',time:'10:30'},
+{id:2,level:'orange',levelLabel:'橙色警示',title:'医疗器械集中度超标',description:'持仓占比28%，超过20%阈值',source:'Wind资讯',time:'09:45'},
+{id:3,level:'orange',levelLabel:'橙色警示',title:'半导体出口管制升级',description:'美国宣布新半导体出口管制措施',source:'新华社',time:'09:30'},
+{id:4,level:'yellow',levelLabel:'黄色注意',title:'锂电池原材料价格波动',description:'碳酸锂价格上涨8%，影响成本',source:'上海有色网',time:'09:00'},
+{id:5,level:'yellow',levelLabel:'黄色注意',title:'人工智能政策预期',description:'AI监管政策即将出台，市场谨慎',source:'第一财经',time:'08:45'},
+{id:6,level:'blue',levelLabel:'蓝色关注',title:'光伏装机量增长',description:'上半年光伏新增装机超预期',source:'中国能源报',time:'昨日'},
+{id:7,level:'blue',levelLabel:'蓝色关注',title:'5G基站建设加速',description:'全年5G基站目标提前完成',source:'工信部',time:'昨日'},
+{id:8,level:'blue',levelLabel:'蓝色关注',title:'新能源汽车补贴延续',description:'2026年新能源汽车补贴政策落地',source:'发改委',time:'2天前'},
+]);
+const bullishSignals = ref([
+{id:1,title:'人工智能政策支持加码',level:'blue',levelLabel:'蓝色',source:'国务院',time:'10:20',score:85},
+{id:2,title:'光伏装机量超预期增长',level:'blue',levelLabel:'蓝色',source:'能源局',time:'09:30',score:78},
+{id:3,title:'5G应用场景加速落地',level:'yellow',levelLabel:'黄色',source:'工信部',time:'昨日',score:72},
+{id:4,title:'新能源汽车出口创新高',level:'blue',levelLabel:'蓝色',source:'海关总署',time:'昨日',score:68},
+]);
+const bearishSignals = ref([
+{id:1,title:'医疗器械集采压力加大',level:'orange',levelLabel:'橙色',source:'医保局',time:'10:15',score:82},
+{id:2,title:'半导体出口管制升级',level:'red',levelLabel:'红色',source:'商务部',time:'09:45',score:91},
+{id:3,title:'锂电池原材料价格上涨',level:'yellow',levelLabel:'黄色',source:'上海有色',time:'09:00',score:65},
+{id:4,title:'新能源车价格战持续',level:'yellow',levelLabel:'黄色',source:'乘联会',time:'昨日',score:58},
+]);
+const filteredAlerts = computed(() => {
+if (!filterAlert.value) return alerts.value;
+return alerts.value.filter(a => a.level === filterAlert.value);
+});
+const updateTime = () => {
+const now = new Date();
+currentTime.value = now.toLocaleString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+};
+const initCharts = () => {
+const esiGauge = echarts.init(document.getElementById('esiGaugeChart'));
+esiGauge.setOption({
+series: [{type:'gauge',startAngle:180,endAngle:0,min:0,max:100,splitNumber:5,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#EF4444'},{offset:0.25,color:'#F59E0B'},{offset:0.5,color:'#E8E8E8'},{offset:0.75,color:'#F59E0B'},{offset:1,color:'#10B981'}])},splitLine:{show:false},axisLine:{lineStyle:{width:20,color:[[1,'#333']]},axisTick:{show:false},axisLabel:{show:false},pointer:{show:false},detail:{show:false},data:[{value:72}],radius:'100%'}]
+});
+const esiTrend = echarts.init(document.getElementById('esiTrendChart'));
+esiTrend.setOption({
+tooltip:{trigger:'axis'},grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},xAxis:{type:'category',boundaryGap:false,data:['周一','周二','周三','周四','周五','周六','周日']},yAxis:{type:'value',min:50,max:90},series:[{name:'ESI指数',type:'line',smooth:true,symbol:'circle',symbolSize:8,lineStyle:{width:3,color:'#f97316'},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(249,115,22,0.3)'},{offset:1,color:'rgba(249,115,22,0)'}])},data:[58,62,65,68,72,70,72]}]
+});
+const keywordTrend = echarts.init(document.getElementById('keywordTrendChart'));
+keywordTrend.setOption({
+tooltip:{trigger:'axis'},legend:{data:['人工智能','新能源汽车','医疗器械'],textStyle:{color:'#333'}},grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},xAxis:{type:'category',data:['周一','周二','周三','周四','周五','周六','周日']},yAxis:{type:'value'},series:[{name:'人工智能',type:'line',data:[320,350,380,390,400,405,412]},{name:'新能源汽车',type:'line',data:[280,295,305,310,318,325,328]},{name:'医疗器械',type:'line',data:[220,210,205,198,192,188,189]}]
+});
+window.addEventListener('resize',()=>{esiGauge.resize();esiTrend.resize();keywordTrend.resize();});
+};
+onMounted(()=>{updateTime();setInterval(updateTime,1000);initCharts()});
+return{activeTab,filterAlert,currentTime,alerts,bullishSignals,bearishSignals,filteredAlerts};
+}
+}).use(ElementPlus).mount('#app');
+</script>
+</body>
+</html>
